@@ -23,8 +23,12 @@ namespace AlpakaCafe.DAL.Models
         public string Password { get; set; }
 
         [StringLength(12)]
-        public int PhoneNumber { get; set; }
+        public string PhoneNumber { get; set; }
 
         public ICollection<Reservation> Reservations { get; set; } = new List<Reservation>();
+
+        public int RoleId { get; set; }
+
+        public Role Role { get; set; } = null!;
     }
 }
