@@ -31,7 +31,11 @@ namespace AlpakaCafe.DAL
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<Alpaca>();
+            modelBuilder.Entity<Review>()
+                .HasOne(r => r.Reservation)
+                .WithMany()
+                .HasForeignKey(r => r.ReservationId)
+                .OnDelete(DeleteBehavior.NoAction);
         }
 
     }
