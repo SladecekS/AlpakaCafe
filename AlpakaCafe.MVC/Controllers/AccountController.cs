@@ -1,0 +1,68 @@
+﻿using AlpakaCafe.BLL.Interfaces;
+using AlpakaCafe.DAL.Models;
+using AlpakaCafe.MVC.ViewModels;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AlpakaCafe.MVC.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly IUserService _userService;
+
+        public AccountController(IUserService userService)
+        {
+            _userService = userService;
+        }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Register(RegisterViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            if (_userService.EmailExists(model.Email))
+            {
+                ModelState.AddModelError("Email",
+                    "Korisnik sa ovom email adresom već postoji.");
+
+                return View(model);
+            }
+
+            var userRole = _userService.GetRoleByName("User");
+
+            if (userRole == null)
+            {
+                ModelState.AddModelError("",
+                    "Korisnička rola nije pronađena.");
+
+                return View(model);
+            }
+
+            var user = new User
+            {
+                Name = model.Name,
+                LastName = model.LastName,
+                Email = model.Email,
+                Password = model.Password,
+                PhoneNumber = model.PhoneNumber ?? "",
+                RoleId = userRole.Id
+            };
+
+            _userService.AddUser(user);
+
+            TempData["SuccessMessage"] =
+                "Uspešno ste se registrovali! Sada se možete prijaviti.";
+
+            return RedirectToAction("Login");
+        }
+    }
+}

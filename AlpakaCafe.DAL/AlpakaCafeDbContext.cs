@@ -33,6 +33,13 @@ namespace AlpakaCafe.DAL
         {
             base.OnModelCreating(modelBuilder);
 
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Role)
+                .WithMany()
+                .HasForeignKey(u => u.RoleId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
             modelBuilder.Entity<Review>()
                 .HasOne(r => r.Reservation)
                 .WithMany()

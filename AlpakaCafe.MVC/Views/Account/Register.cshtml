@@ -1,0 +1,76 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model AlpakaCafe.MVC.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registracija";
+}
+<h2>Registracija</h2>
+
+<form asp-controller="Account"
+      asp-action="Register"
+      method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name">Ime</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LastName">Prezime</label>
+        <input asp-for="LastName" class="form-control" />
+        <span asp-validation-for="LastName"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Password">Lozinka</label>
+        <input asp-for="Password"
+               type="password"
+               class="form-control" />
+        <span asp-validation-for="Password"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ConfirmPassword">
+            Potvrda lozinke
+        </label>
+        <input asp-for="ConfirmPassword"
+               type="password"
+               class="form-control" />
+        <span asp-validation-for="ConfirmPassword"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber">Telefon</label>
+        <input asp-for="PhoneNumber"
+               class="form-control" />
+        <span asp-validation-for="PhoneNumber"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Registruj se
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

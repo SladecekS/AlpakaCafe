@@ -1,4 +1,6 @@
 using AlpakaCafe.BLL;
+using AlpakaCafe.BLL.Interfaces;
+using AlpakaCafe.BLL.Services;
 using AlpakaCafe.DAL;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +11,11 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<AlpakaCafeDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("AlpakaCafeDbContext")));
 
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAlpacaService, AlpacaService>();
+builder.Services.AddScoped<IReservationService, ReservationService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
+builder.Services.AddScoped<ITimeSlotService, TimeSlotService>();
 
 
 //builder.Services.AddDatabaseDeveloperPageExceptionFilter();
