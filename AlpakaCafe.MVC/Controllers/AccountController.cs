@@ -39,6 +39,7 @@ namespace AlpakaCafe.MVC.Controllers
 
             var userRole = _userService.GetRoleByName("User");
 
+
             if (userRole == null)
             {
                 ModelState.AddModelError("",
@@ -63,6 +64,42 @@ namespace AlpakaCafe.MVC.Controllers
                 "Uspešno ste se registrovali! Sada se možete prijaviti.";
 
             return RedirectToAction("Login");
+
         }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Login(LoginViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = _userService.GetUserByEmail(model.Email);
+
+            if (user == null || user.Password != model.Password)
+            {
+                ModelState.AddModelError("",
+                    "Pogrešan email ili lozinka.");
+
+                return View(model);
+            }
+
+            if (user.Role.Name == "Admin")
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+
+            return RedirectToAction("Index", "Home");
+        }
+
+
     }
 }
