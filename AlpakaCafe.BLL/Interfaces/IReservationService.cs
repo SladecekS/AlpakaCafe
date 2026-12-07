@@ -10,7 +10,7 @@ namespace AlpakaCafe.BLL.Interfaces
             int timeSlotId,
             int numberOfPeople);
 
-        Task<Reservation> GetReservationByIdAsync(int id);
+        Task<Reservation?> GetReservationByIdAsync(int id);
 
         Task<IEnumerable<Reservation>> GetUserReservationsAsync(int userId);
 

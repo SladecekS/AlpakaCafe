@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AlpakaCafe.DAL.Migrations
 {
     [DbContext(typeof(AlpakaCafeDbContext))]
-    [Migration("20261125145252_NewClass")]
-    partial class NewClass
+    [Migration("20261207184905_KreiranjeBaze")]
+    partial class KreiranjeBaze
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -249,7 +249,7 @@ namespace AlpakaCafe.DAL.Migrations
                     b.HasOne("AlpakaCafe.DAL.Models.Role", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Role");

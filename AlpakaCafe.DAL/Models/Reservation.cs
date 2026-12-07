@@ -11,7 +11,7 @@ namespace AlpakaCafe.DAL.Models
 
         public int NumberOfPeople { get; set; }
 
-        public DateTime ReservationDate { get; set; } // ovde je bilo kolona CreatedAt ako mi ne bude radila migracija mozda je to toga
+        public DateTime ReservationDate { get; set; } 
 
         public string Status { get; set; }
 
@@ -24,3 +24,6 @@ namespace AlpakaCafe.DAL.Models
 
     }
 }
+
+
+//         public DateTime ReservationDate { get; set; } // ovde je bilo kolona CreatedAt ako mi ne bude radila migracija mozda je to toga

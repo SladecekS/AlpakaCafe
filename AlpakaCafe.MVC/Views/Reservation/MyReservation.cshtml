@@ -1,0 +1,67 @@
+﻿@model IEnumerable<AlpakaCafe.DAL.Models.Reservation>
+
+<h2>Moje rezervacije</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p>Trenutno nemate rezervacija.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Datum termina</th>
+                <th>Broj osoba</th>
+                <th>Status</th>
+                <th>Akcije</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservation in Model)
+            {
+                <tr>
+                    <td>
+                        @reservation.TimeSlot?.StartDate
+                    </td>
+                    <td>@reservation.NumberOfPeople</td>
+                    <td>@reservation.Status</td>
+                    <td>
+                        <a asp-action="Details"
+                           asp-route-id="@reservation.ReservationId">
+                            Detalji
+                        </a>
+
+                        @if (reservation.Status != "Cancelled")
+                        {
+                            <form asp-action="Cancel"
+                                  asp-route-id="@reservation.ReservationId"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Otkaži
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

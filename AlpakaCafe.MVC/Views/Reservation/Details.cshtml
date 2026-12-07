@@ -1,0 +1,36 @@
+﻿@model AlpakaCafe.DAL.Models.Reservation
+
+<h2>Detalji rezervacije</h2>
+
+<div>
+    <p><strong>Broj rezervacije:</strong> @Model.ReservationId</p>
+
+    <p>
+        <strong>Datum rezervacije:</strong>
+        @Model.ReservationDate
+    </p>
+
+    <p>
+        <strong>Datum termina:</strong>
+        @Model.TimeSlot?.StartDate
+    </p>
+
+    <p>
+        <strong>Kraj termina:</strong>
+        @Model.TimeSlot?.EndDate
+    </p>
+
+    <p>
+        <strong>Broj osoba:</strong>
+        @Model.NumberOfPeople
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+        @Model.Status
+    </p>
+</div>
+
+<a asp-action="MyReservations">
+    Nazad na moje rezervacije
+</a>

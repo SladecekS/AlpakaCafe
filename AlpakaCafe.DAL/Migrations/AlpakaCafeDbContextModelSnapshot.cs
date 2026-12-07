@@ -246,7 +246,7 @@ namespace AlpakaCafe.DAL.Migrations
                     b.HasOne("AlpakaCafe.DAL.Models.Role", "Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Role");
