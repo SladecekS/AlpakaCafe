@@ -92,5 +92,23 @@ namespace AlpakaCafe.BLL.Services
                 .FirstOrDefaultAsync(r =>
                     r.ReviewId == id);
         }
+
+        // 4. Brisanje recenzije
+        public async Task DeleteReviewAsync(int reviewId, int userId)
+        {
+            var review = await _context.Reviews
+                .FirstOrDefaultAsync(r => r.ReviewId == reviewId);
+
+            if (review == null)
+                throw new Exception("Recenzija ne postoji.");
+
+            if (review.UserId != userId)
+                throw new Exception(
+                    "Ne možete obrisati tuđu recenziju.");
+
+            _context.Reviews.Remove(review);
+
+            await _context.SaveChangesAsync();
+        }
     }
 }

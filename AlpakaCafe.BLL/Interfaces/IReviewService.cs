@@ -13,5 +13,7 @@ namespace AlpakaCafe.BLL.Interfaces
         Task<IEnumerable<Review>> GetAllReviewsAsync();
 
         Task<Review?> GetReviewByIdAsync(int id);
+
+        Task DeleteReviewAsync(int reviewId, int userId);
     }
 }

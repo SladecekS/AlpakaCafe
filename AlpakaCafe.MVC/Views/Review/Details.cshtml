@@ -1,0 +1,70 @@
+﻿@model AlpakaCafe.DAL.Models.Review
+
+@{
+    ViewData["Title"] = "Detalji recenzije";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header">
+            <h3>Detalji recenzije</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5>Recenzija #@Model.ReviewId</h5>
+
+            <p class="text-warning fs-3">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= Model.Rating)
+                    {
+                        <span>★</span>
+                    }
+                    else
+                    {
+                        <span class="text-secondary">☆</span>
+                    }
+                }
+            </p>
+
+            <p>
+                <strong>Ocena:</strong>
+                @Model.Rating / 5
+            </p>
+
+            <p>
+                <strong>Komentar:</strong>
+            </p>
+
+            <div class="p-3 bg-light rounded">
+                @Model.Comment
+            </div>
+
+            <hr />
+
+            <p>
+                <strong>Korisnik:</strong>
+                #@Model.UserId
+            </p>
+
+            <p>
+                <strong>Rezervacija:</strong>
+                #@Model.ReservationId
+            </p>
+
+            <p>
+                <strong>Datum:</strong>
+                @Model.Created.ToString("dd.MM.yyyy. HH:mm")
+            </p>
+
+        </div>
+
+        <div class="card-footer">
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Nazad na sve recenzije
+            </a>
+        </div>
+    </div>
+</div>

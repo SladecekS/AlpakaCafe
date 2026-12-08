@@ -1,0 +1,92 @@
+﻿@model IEnumerable<AlpakaCafe.DAL.Models.Review>
+
+@{
+    ViewData["Title"] = "Sve recenzije";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Recenzije naših gostiju</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var review in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                Recenzija #@review.ReviewId
+                            </h5>
+
+                            <p class="text-warning fs-5 mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= review.Rating)
+                                    {
+                                        <span>★</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-secondary">☆</span>
+                                    }
+                                }
+                            </p>
+
+                            <p>
+                                <strong>Ocena:</strong>
+                                @review.Rating / 5
+                            </p>
+
+                            <p>
+                                @review.Comment
+                            </p>
+
+                            <hr />
+
+                            <p class="text-muted small">
+                                Korisnik: #@review.UserId
+                            </p>
+
+                            <p class="text-muted small">
+                                Rezervacija: #@review.ReservationId
+                            </p>
+
+                            <p class="text-muted small">
+                                Datum: @review.Created.ToString("dd.MM.yyyy.")
+                            </p>
+
+                            <a asp-action="Details"
+                               asp-route-id="@review.ReviewId"
+                               class="btn btn-outline-primary">
+                                Detalji
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Trenutno nema recenzija.
+        </div>
+    }
+</div>
