@@ -1,0 +1,70 @@
+﻿@model AlpakaCafe.DAL.Models.TimeSlot
+
+@{
+    int availablePlaces = ViewBag.AvailablePlaces ?? 0;
+}
+
+<h2>Detalji termina</h2>
+
+<div class="card p-3 mb-3">
+    <p>
+        <strong>Početak:</strong>
+        @Model.StartDate.ToString("dd.MM.yyyy HH:mm")
+    </p>
+
+    <p>
+        <strong>Završetak:</strong>
+        @Model.EndDate.ToString("dd.MM.yyyy HH:mm")
+    </p>
+
+    <p>
+        <strong>Kapacitet:</strong>
+        @Model.Capacity
+    </p>
+
+    <p class="mb-0">
+        <strong>Slobodna mesta:</strong>
+        @availablePlaces
+    </p>
+</div>
+
+@if (availablePlaces > 0)
+{
+    <form asp-controller="TimeSlot" asp-action="Book" method="post" class="card p-3 mb-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="timeSlotId" value="@Model.TimeSlotId" />
+
+        <div class="mb-3">
+            <label for="numberOfPeople" class="form-label">
+                Broj osoba
+            </label>
+            <input type="number"
+                   id="numberOfPeople"
+                   name="numberOfPeople"
+                   class="form-control"
+                   value="1"
+                   min="1"
+                   max="@availablePlaces"
+                   required />
+        </div>
+
+        <div>
+            <button type="submit" class="btn btn-success">
+                Rezerviši termin
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                Nazad
+            </a>
+        </div>
+    </form>
+}
+else
+{
+    <div class="alert alert-danger">
+        Nema više slobodnih mesta za ovaj termin.
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Nazad
+    </a>
+}

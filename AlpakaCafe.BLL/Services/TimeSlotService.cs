@@ -14,11 +14,69 @@ namespace AlpakaCafe.BLL.Services
             _context = context;
         }
 
-        // 1. Kreiranje novog termina
-        public async Task CreateTimeSlotAsync(TimeSlot timeSlot)
+        // 1. Automatsko kreiranje termina
+        public async Task<int> GenerateTimeSlotsAsync(
+            DateTime date,
+            TimeSpan startTime,
+            TimeSpan endTime,
+            int durationMinutes,
+            int capacity)
         {
-            _context.TimeSlots.Add(timeSlot);
+            if (durationMinutes <= 0)
+                throw new Exception("Trajanje termina mora biti veće od nule.");
+
+            if (capacity <= 0)
+                throw new Exception("Kapacitet mora biti veći od nule.");
+
+            DateTime startDate = date.Date.Add(startTime);
+            DateTime endDate = date.Date.Add(endTime);
+
+            if (endDate <= startDate)
+                throw new Exception("Kraj radnog vremena mora biti posle početka.");
+
+            if (startDate <= DateTime.Now)
+                throw new Exception("Početak radnog vremena mora biti u budućnosti.");
+
+            // Provera da li već postoje termini u izabranom periodu
+            bool hasExistingSlots = await _context.TimeSlots
+                .AnyAsync(t =>
+                    t.StartDate < endDate &&
+                    t.EndDate > startDate);
+
+            if (hasExistingSlots)
+                throw new Exception(
+                    "Za izabrani period već postoje kreirani termini.");
+
+            var timeSlots = new List<TimeSlot>();
+
+            DateTime currentStart = startDate;
+
+            while (currentStart.AddMinutes(durationMinutes) <= endDate)
+            {
+                DateTime currentEnd = currentStart.AddMinutes(durationMinutes);
+
+                var timeSlot = new TimeSlot
+                {
+                    StartDate = currentStart,
+                    EndDate = currentEnd,
+                    Capacity = capacity,
+                    IsActive = true
+                };
+
+                timeSlots.Add(timeSlot);
+
+                currentStart = currentEnd;
+            }
+
+            if (!timeSlots.Any())
+                throw new Exception(
+                    "Nema dovoljno vremena za kreiranje termina.");
+
+            await _context.TimeSlots.AddRangeAsync(timeSlots);
+
             await _context.SaveChangesAsync();
+
+            return timeSlots.Count;
         }
 
         // 2. Vraćanje svih termina
@@ -102,5 +160,8 @@ namespace AlpakaCafe.BLL.Services
 
             await _context.SaveChangesAsync();
         }
+
+        
+
     }
 }

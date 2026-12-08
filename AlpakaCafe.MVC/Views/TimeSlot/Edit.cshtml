@@ -1,0 +1,66 @@
+﻿@model AlpakaCafe.DAL.Models.TimeSlot
+
+<h2>Izmena termina</h2>
+
+<form asp-action="Edit" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="TimeSlotId" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="StartDate">
+            Datum i vreme početka
+        </label>
+
+        <input asp-for="StartDate"
+               type="datetime-local"
+               class="form-control" />
+
+        <span asp-validation-for="StartDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="EndDate">
+            Datum i vreme završetka
+        </label>
+
+        <input asp-for="EndDate"
+               type="datetime-local"
+               class="form-control" />
+
+        <span asp-validation-for="EndDate"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Capacity">
+            Kapacitet
+        </label>
+
+        <input asp-for="Capacity"
+               type="number"
+               min="1"
+               class="form-control" />
+
+        <span asp-validation-for="Capacity"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Sačuvaj izmene
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Nazad
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

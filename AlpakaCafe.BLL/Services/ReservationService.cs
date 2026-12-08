@@ -131,13 +131,11 @@ namespace AlpakaCafe.BLL.Services
                 throw new Exception(
                     "Nemate dozvolu da otkažete ovu rezervaciju.");
 
-            if (reservation.Status == "Cancelled")
-                throw new Exception(
-                    "Rezervacija je već otkazana.");
-
-            reservation.Status = "Cancelled";
+            // Brisanje rezervacije iz baze.
+            _context.Reservations.Remove(reservation);
 
             await _context.SaveChangesAsync();
         }
+
     }
 }

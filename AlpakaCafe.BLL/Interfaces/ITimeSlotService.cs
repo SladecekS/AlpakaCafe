@@ -4,8 +4,6 @@ namespace AlpakaCafe.BLL.Interfaces
 {
     public interface ITimeSlotService
     {
-        Task CreateTimeSlotAsync(TimeSlot timeSlot);
-
         Task<IEnumerable<TimeSlot>> GetAllTimeSlotsAsync();
 
         Task<IEnumerable<TimeSlot>> GetAvailableTimeSlotsAsync();
@@ -15,5 +13,7 @@ namespace AlpakaCafe.BLL.Interfaces
         Task DeleteTimeSlotAsync(int id);
 
         Task DeactivateTimeSlotAsync(int id);
+
+        Task<int> GenerateTimeSlotsAsync(DateTime date, TimeSpan startTime, TimeSpan endTime, int durationMinutes, int capacity);
     }
 }
