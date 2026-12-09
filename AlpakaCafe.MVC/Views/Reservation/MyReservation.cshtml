@@ -31,6 +31,7 @@ else
                 <th>Akcije</th>
             </tr>
         </thead>
+
         <tbody>
             @foreach (var reservation in Model)
             {
@@ -38,20 +39,42 @@ else
                     <td>
                         @reservation.TimeSlot?.StartDate
                     </td>
+
                     <td>@reservation.NumberOfPeople</td>
+
                     <td>@reservation.Status</td>
+
                     <td>
                         <a asp-action="Details"
-                           asp-route-id="@reservation.ReservationId">
+                           asp-route-id="@reservation.ReservationId"
+                           class="btn btn-outline-info btn-sm">
                             Detalji
                         </a>
 
-                        @if (reservation.Status != "Cancelled")
+                        @if (reservation.Status == "Cancelled")
+                        {
+                            <span class="text-muted">
+                                Otkazana
+                            </span>
+                        }
+                        else if (reservation.TimeSlot.EndDate <= DateTime.Now)
+                        {
+                            <a asp-controller="Review"
+                               asp-action="Create"
+                               asp-route-reservationId="@reservation.ReservationId"
+                               class="btn btn-success btn-sm">
+                                Dodaj recenziju
+                            </a>
+                        }
+                        else
                         {
                             <form asp-action="Cancel"
                                   asp-route-id="@reservation.ReservationId"
-                                  method="post">
+                                  method="post"
+                                  class="d-inline">
+
                                 @Html.AntiForgeryToken()
+
                                 <button type="submit"
                                         class="btn btn-danger btn-sm">
                                     Otkaži
@@ -64,4 +87,3 @@ else
         </tbody>
     </table>
 }
-

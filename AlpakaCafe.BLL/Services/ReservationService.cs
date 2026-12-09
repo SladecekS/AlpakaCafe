@@ -114,12 +114,14 @@ namespace AlpakaCafe.BLL.Services
                 .ToListAsync();
         }
 
+
         // 5. Otkazivanje rezervacije
         public async Task CancelReservationAsync(
             int reservationId,
             int userId)
         {
             var reservation = await _context.Reservations
+                .Include(r => r.TimeSlot)
                 .FirstOrDefaultAsync(r =>
                     r.ReservationId == reservationId);
 
@@ -131,11 +133,22 @@ namespace AlpakaCafe.BLL.Services
                 throw new Exception(
                     "Nemate dozvolu da otkažete ovu rezervaciju.");
 
-            // Brisanje rezervacije iz baze.
-            _context.Reservations.Remove(reservation);
+            // Provera da li je termin već prošao ili počeo.
+            if (reservation.TimeSlot.StartDate <= DateTime.Now)
+                throw new Exception(
+                    "Nije moguće otkazati rezervaciju za termin koji je već počeo ili prošao.");
+
+            // Provera da li je rezervacija već otkazana.
+            if (reservation.Status == "Cancelled")
+                throw new Exception(
+                    "Ova rezervacija je već otkazana.");
+
+            // Otkazivanje rezervacije bez fizičkog brisanja iz baze.
+            reservation.Status = "Cancelled";
 
             await _context.SaveChangesAsync();
         }
+
 
     }
 }

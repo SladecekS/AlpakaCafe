@@ -1,5 +1,13 @@
+/* ========================================
+   ALPAKA CAFE - GLOBAL DESIGN
+   ======================================== */
+
+/* Osnovne postavke */
 html {
   font-size: 14px;
+  position: relative;
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 @media (min-width: 768px) {
@@ -8,24 +16,235 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+/* ========================================
+   POZADINA SA ALPAKAMA
+   ======================================== */
 
 body {
+  margin: 0;
   margin-bottom: 60px;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: #49392E;
+
+  background-color: #F5F0E6;
+
+  background-image:
+    linear-gradient(rgba(245, 240, 230, 0.50),
+      rgba(245, 240, 230, 0.5)),
+    url('/images/background.jpg');
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
+
+/* ========================================
+   BOJE I TEKST
+   ======================================== */
+
+:root {
+  --alpaka-cream: #F5F0E6;
+  --alpaka-light: #FFFCF5;
+  --alpaka-green: #687653;
+  --alpaka-dark-green: #45543A;
+  --alpaka-brown: #49392E;
+  --alpaka-beige: #D9C7A7;
+}
+
+/* Naslovi */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--alpaka-brown);
+  font-weight: 600;
+}
+
+/* Linkovi */
+a {
+  color: var(--alpaka-green);
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+a:hover {
+  color: var(--alpaka-dark-green);
+}
+
+/* ========================================
+   KARTICE
+   ======================================== */
+
+.card {
+  background: rgba(255, 252, 245, 0.94);
+  border: 1px solid rgba(104, 118, 83, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(55, 45, 32, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(55, 45, 32, 0.13);
+}
+
+.card-body {
+  color: var(--alpaka-brown);
+}
+
+/* ========================================
+   DUGMAD
+   ======================================== */
+
+.btn-primary {
+  background-color: var(--alpaka-green);
+  border-color: var(--alpaka-green);
+  color: white;
+  border-radius: 9px;
+  padding: 9px 20px;
+  transition: 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--alpaka-dark-green);
+  border-color: var(--alpaka-dark-green);
+  color: white;
+}
+
+.btn-success {
+  background-color: var(--alpaka-green);
+  border-color: var(--alpaka-green);
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: var(--alpaka-dark-green);
+  border-color: var(--alpaka-dark-green);
+}
+
+.btn-outline-primary {
+  color: var(--alpaka-green);
+  border-color: var(--alpaka-green);
+  border-radius: 9px;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--alpaka-green);
+  border-color: var(--alpaka-green);
+  color: white;
+}
+
+/* ========================================
+   FORME I INPUT POLJA
+   ======================================== */
+
+.form-control,
+.form-select {
+  background-color: rgba(255, 252, 245, 0.95);
+  border: 1px solid #D9C7A7;
+  border-radius: 9px;
+  color: var(--alpaka-brown);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #FFFCF5;
+  border-color: var(--alpaka-green);
+  box-shadow: 0 0 0 0.2rem rgba(104, 118, 83, 0.18);
+}
+
+.form-control::placeholder {
+  color: #A69A88;
+}
+
+/* ========================================
+   FOCUS EFEKTI
+   ======================================== */
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.15rem white,
+    0 0 0 0.3rem rgba(104, 118, 83, 0.55);
+}
+
+/* ========================================
+   NAVIGACIJA
+   ======================================== */
+
+.navbar {
+  background-color: rgba(255, 252, 245, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(104, 118, 83, 0.18);
+}
+
+.navbar .nav-link {
+  color: var(--alpaka-brown);
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: var(--alpaka-green);
+}
+
+/* ========================================
+   TABELE
+   ======================================== */
+
+.table {
+  color: var(--alpaka-brown);
+  background-color: rgba(255, 252, 245, 0.90);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table thead th {
+  background-color: var(--alpaka-green);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.table tbody tr:hover {
+  background-color: rgba(217, 199, 167, 0.25);
+}
+
+/* ========================================
+   FORM FLOATING PLACEHOLDERS
+   ======================================== */
+
+.form-floating>.form-control-plaintext::placeholder,
+.form-floating>.form-control::placeholder {
+  color: var(--alpaka-brown);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating>.form-control-plaintext:focus::placeholder,
+.form-floating>.form-control:focus::placeholder {
   text-align: start;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 767px) {
+  body::before {
+    background-position: center;
+    background-attachment: scroll;
+  }
+
+  .card {
+    border-radius: 12px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
 }
