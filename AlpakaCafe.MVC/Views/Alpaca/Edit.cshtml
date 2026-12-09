@@ -1,0 +1,164 @@
+﻿@model AlpakaCafe.DAL.Models.Alpaca
+
+@{
+    ViewData["Title"] = "Izmena alpake";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-warning text-dark text-center py-3">
+                    <h3 class="mb-0">Izmeni podatke o alpaki 🦙</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Edit"
+                          asp-route-id="@Model.AlpacaId"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               asp-for="AlpacaId" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">
+                                Ime alpake
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">
+                                Opis
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="4">
+                            </textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BirthDate" class="form-label">
+                                Datum rođenja
+                            </label>
+
+                            <input asp-for="BirthDate"
+                                   type="date"
+                                   class="form-control" />
+
+                            <span asp-validation-for="BirthDate"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Trenutna fotografija
+                            </label>
+
+                            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                            {
+                                <div class="mb-3">
+                                    <img src="@Model.ImageUrl"
+                                         alt="@Model.Name"
+                                         class="img-thumbnail"
+                                         style="max-width: 250px; max-height: 200px; object-fit: cover;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-muted">
+                                    Alpaka trenutno nema fotografiju.
+                                </p>
+                            }
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Izaberi novu fotografiju
+                            </label>
+
+                            <input type="file"
+                                   name="imageFile"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp" />
+
+                            <small class="text-muted">
+                                Ako ne izabereš novu fotografiju,
+                                postojeća će ostati sačuvana.
+                                Dozvoljeni formati: JPG, JPEG, PNG i WEBP.
+                                Maksimalna veličina: 5 MB.
+                            </small>
+
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="IsActive"
+                                   class="form-label">
+                                Status alpake
+                            </label>
+
+                            <select asp-for="IsActive"
+                                    class="form-select">
+                                <option value="true">Aktivna</option>
+                                <option value="false">Neaktivna</option>
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary">
+                                Nazad
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-warning">
+                                Sačuvaj izmene
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

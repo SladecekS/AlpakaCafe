@@ -1,0 +1,129 @@
+﻿@model IEnumerable<AlpakaCafe.DAL.Models.Alpaca>
+
+@{
+    ViewData["Title"] = "Naše alpake";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">Upoznajte naše alpake 🦙</h1>
+        <p class="lead text-muted">
+            Upoznajte naše druželjubive stanovnike AlpakaCafe-a!
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            Trenutno nema aktivnih alpaka u galeriji.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var alpaca in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card h-100 shadow-sm border-0">
+
+                        @if (!string.IsNullOrEmpty(alpaca.ImageUrl))
+                        {
+                            <img src="@alpaca.ImageUrl"
+                                 class="card-img-top"
+                                 alt="@alpaca.Name"
+                                 style="height: 500px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center"
+                                 style="height: 500px;">
+                                <span class="display-1">🦙</span>
+                            </div>
+                        }
+
+                        <div class="card-body text-center">
+
+                            <h4 class="card-title fw-bold">
+                                @alpaca.Name
+                            </h4>
+
+                            <p class="text-muted mb-2">
+                                <strong>Datum rođenja:</strong>
+                                @alpaca.BirthDate.ToString("dd.MM.yyyy.")
+                            </p>
+
+                            <p class="card-text">
+                                @(string.IsNullOrWhiteSpace(alpaca.Description)
+                                    ? "Više informacija uskoro."
+                                    : alpaca.Description)
+                            </p>
+
+                            <a asp-action="Details"
+                               asp-route-id="@alpaca.AlpacaId"
+                               class="btn btn-outline-primary">
+                                Saznaj više
+                            </a>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <div class="mt-3 d-flex justify-content-center gap-2">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@alpaca.AlpacaId"
+                                       class="btn btn-warning btn-sm">
+                                        Izmeni
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@alpaca.AlpacaId"
+                                          method="post"
+                                          onsubmit="return confirm('Da li ste sigurni da želite trajno da obrišete ovu alpaku?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Obriši
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="text-center mt-5">
+            <a asp-action="Create" class="btn btn-success btn-lg">
+                + Dodaj novu alpaku
+            </a>
+        </div>
+    }
+
+</div>

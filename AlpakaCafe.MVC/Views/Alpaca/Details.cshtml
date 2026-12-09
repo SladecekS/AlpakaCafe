@@ -1,0 +1,96 @@
+﻿@model AlpakaCafe.DAL.Models.Alpaca
+
+@{
+    ViewData["Title"] = "Detalji alpake";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <div class="card shadow border-0">
+
+                <div class="row g-0">
+
+                    <div class="col-md-5">
+
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl"
+                                 alt="@Model.Name"
+                                 class="img-fluid h-100 w-100 rounded-start"
+                                 style="object-fit: cover; min-height: 350px;" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center h-100"
+                                 style="min-height: 350px;">
+                                <span class="display-1">🦙</span>
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <div class="card-body p-4">
+
+                            <h1 class="card-title fw-bold mb-4">
+                                @Model.Name 🦙
+                            </h1>
+
+                            <h5 class="text-muted">
+                                Datum rođenja
+                            </h5>
+
+                            <p class="fs-5">
+                                @Model.BirthDate.ToString("dd.MM.yyyy.")
+                            </p>
+
+                            <hr />
+
+                            <h5 class="text-muted">
+                                O našoj alpaki
+                            </h5>
+
+                            <p class="fs-5">
+                                @(string.IsNullOrWhiteSpace(Model.Description)
+                                    ? "Opis ove alpake trenutno nije dostupan."
+                                    : Model.Description)
+                            </p>
+
+                            <hr />
+
+                            <div class="d-flex gap-2 flex-wrap">
+
+                                <a asp-action="Index"
+                                   class="btn btn-outline-secondary">
+                                    Nazad na galeriju
+                                </a>
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@Model.AlpacaId"
+                                       class="btn btn-warning">
+                                        Izmeni podatke
+                                    </a>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

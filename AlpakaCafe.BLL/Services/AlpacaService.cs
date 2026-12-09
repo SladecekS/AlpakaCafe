@@ -72,7 +72,7 @@ namespace AlpakaCafe.BLL.Services
             if (alpaca == null)
                 throw new Exception("Alpaka ne postoji.");
 
-            alpaca.IsActive = false;
+            _context.Alpacas.Remove(alpaca);
 
             await _context.SaveChangesAsync();
         }
