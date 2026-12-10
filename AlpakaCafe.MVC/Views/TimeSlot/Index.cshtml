@@ -1,100 +1,150 @@
 ﻿@model IEnumerable<AlpakaCafe.DAL.Models.TimeSlot>
 
-<h2>Dostupni termini</h2>
+<div class="container mt-4">
 
-@if (User.IsInRole("Admin"))
-{
+    <h2 class="mb-4">Dostupni termini</h2>
 
-    <a asp-controller="TimeSlot"
-        asp-action="Generate"
-        class="btn btn-success mb-3">
-        <i class="bi bi-calendar-plus"></i>
-        Automatski generiši termine
-    </a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-controller="TimeSlot"
+           asp-action="Generate"
+           class="btn btn-success mb-3">
+            <i class="bi bi-calendar-plus"></i>
+            Automatski generiši termine
+        </a>
+    }
 
-}
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["SuccessMessage"]
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <!-- Filter po datumu -->
+    <div class="card mb-4 p-3">
+        <form asp-controller="TimeSlot"
+              asp-action="Index"
+              method="get"
+              class="row align-items-end g-3">
+
+            <div class="col-md-4">
+                <label for="date" class="form-label">
+                    Izaberite datum
+                </label>
+
+                <input type="date"
+                       id="date"
+                       name="date"
+                       class="form-control"
+                       value="@ViewBag.SelectedDate"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-search"></i>
+                    Prikaži termine
+                </button>
+            </div>
+
+            <div class="col-md-3">
+                <a asp-controller="TimeSlot"
+                   asp-action="Index"
+                   class="btn btn-outline-secondary w-100">
+                    Prikaži današnje termine
+                </a>
+            </div>
+
+        </form>
     </div>
-}
 
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["ErrorMessage"]
-    </div>
-}
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Nema dostupnih termina za izabrani datum.
+        </div>
+    }
+    else
+    {
+        <h5 class="mb-3">
+            Termini za @ViewBag.SelectedDate
+        </h5>
 
-@if (!Model.Any())
-{
-    <p>Trenutno nema dostupnih termina.</p>
-}
-else
-{
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Početak</th>
-                <th>Kraj</th>
-                <th>Kapacitet</th>
-                <th>Akcije</th>
-            </tr>
-        </thead>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>Početak</th>
+                        <th>Kraj</th>
+                        <th>Kapacitet</th>
+                        <th>Akcije</th>
+                    </tr>
+                </thead>
 
-        <tbody>
-            @foreach (var slot in Model)
-            {
-                <tr>
-                    <td>@slot.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>@slot.EndDate.ToString("dd.MM.yyyy HH:mm")</td>
-                    <td>@slot.Capacity</td>
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@slot.TimeSlotId"
-                           class="btn btn-primary">
-                            Detalji
-                        </a>
+                <tbody>
+                    @foreach (var slot in Model)
+                    {
+                        <tr>
+                            <td>@slot.StartDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@slot.EndDate.ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>@slot.Capacity</td>
 
-                        @if (User.IsInRole("Admin"))
-                        {
-                            <a asp-action="Edit"
-                               asp-route-id="@slot.TimeSlotId"
-                               class="btn btn-warning">
-                                Izmeni
-                            </a>
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@slot.TimeSlotId"
+                                   class="btn btn-primary btn-sm">
+                                    Detalji
+                                </a>
 
-                            <form asp-action="Deactivate"
-                                  asp-route-id="@slot.TimeSlotId"
-                                  method="post"
-                                  style="display:inline">
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@slot.TimeSlotId"
+                                       class="btn btn-warning btn-sm">
+                                        Izmeni
+                                    </a>
 
-                                @Html.AntiForgeryToken()
+                                    <form asp-action="Deactivate"
+                                          asp-route-id="@slot.TimeSlotId"
+                                          method="post"
+                                          style="display:inline">
 
-                                <button type="submit"
-                                        class="btn btn-secondary">
-                                    Deaktiviraj
-                                </button>
-                            </form>
+                                        @Html.AntiForgeryToken()
 
-                            <form asp-action="Delete"
-                                  asp-route-id="@slot.TimeSlotId"
-                                  method="post"
-                                  style="display:inline">
+                                        <button type="submit"
+                                                class="btn btn-secondary btn-sm">
+                                            Deaktiviraj
+                                        </button>
+                                    </form>
 
-                                @Html.AntiForgeryToken()
+                                    <form asp-action="Delete"
+                                          asp-route-id="@slot.TimeSlotId"
+                                          method="post"
+                                          style="display:inline">
 
-                                <button type="submit"
-                                        class="btn btn-danger">
-                                    Obriši
-                                </button>
-                            </form>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Obriši
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>
+

@@ -22,15 +22,25 @@ namespace AlpakaCafe.MVC.Controllers
 
 
         [Authorize]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(DateTime? date)
         {
+            // Ako datum nije izabran, prikazujemo današnji datum
+            var selectedDate = date?.Date ?? DateTime.Today;
+
             var timeSlots =
                 await _timeSlotService.GetAvailableTimeSlotsAsync();
 
-            return View(timeSlots);
+            // Prikazujemo samo termine za izabrani datum
+            var filteredTimeSlots = timeSlots
+                .Where(t => t.StartDate.Date == selectedDate)
+                .ToList();
+
+            ViewBag.SelectedDate = selectedDate.ToString("yyyy-MM-dd");
+
+            return View(filteredTimeSlots);
         }
 
-        
+
         [Authorize]
         public async Task<IActionResult> Details(int id)
         {
