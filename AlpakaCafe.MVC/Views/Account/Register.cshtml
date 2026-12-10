@@ -5,71 +5,103 @@
 @{
     ViewData["Title"] = "Registracija";
 }
-<h2>Registracija</h2>
 
-<form asp-controller="Account"
-      asp-action="Register"
-      method="post">
+<section class="account-page">
+    <div class="account-card">
 
-    @Html.AntiForgeryToken()
+        <div class="account-heading">
+            <h1>Registracija</h1>
+            <p class="account-subtitle">
+                Kreirajte svoj nalog i postanite deo Alpaka Cafe porodice.
+            </p>
+        </div>
 
-    <div asp-validation-summary="ModelOnly"
-         class="text-danger"></div>
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
 
-    <div class="mb-3">
-        <label asp-for="Name">Ime</label>
-        <input asp-for="Name" class="form-control" />
-        <span asp-validation-for="Name"
-              class="text-danger"></span>
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Name">Ime</label>
+                <input asp-for="Name"
+                       class="form-control"
+                       placeholder="Unesite ime" />
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LastName">Prezime</label>
+                <input asp-for="LastName"
+                       class="form-control"
+                       placeholder="Unesite prezime" />
+                <span asp-validation-for="LastName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Unesite email adresu" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password">Lozinka</label>
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Unesite lozinku" />
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword">
+                    Potvrda lozinke
+                </label>
+                <input asp-for="ConfirmPassword"
+                       type="password"
+                       class="form-control"
+                       placeholder="Ponovite lozinku" />
+                <span asp-validation-for="ConfirmPassword"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PhoneNumber">Telefon</label>
+                <input asp-for="PhoneNumber"
+                       class="form-control"
+                       placeholder="Unesite broj telefona" />
+                <span asp-validation-for="PhoneNumber"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Registruj se
+            </button>
+
+        </form>
+
+        <div class="account-footer">
+            <p>
+                Već imate nalog?
+                <a asp-controller="Account"
+                   asp-action="Login">
+                    Prijavite se
+                </a>
+            </p>
+        </div>
+
     </div>
-
-    <div class="mb-3">
-        <label asp-for="LastName">Prezime</label>
-        <input asp-for="LastName" class="form-control" />
-        <span asp-validation-for="LastName"
-              class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Email">Email</label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email"
-              class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Password">Lozinka</label>
-        <input asp-for="Password"
-               type="password"
-               class="form-control" />
-        <span asp-validation-for="Password"
-              class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="ConfirmPassword">
-            Potvrda lozinke
-        </label>
-        <input asp-for="ConfirmPassword"
-               type="password"
-               class="form-control" />
-        <span asp-validation-for="ConfirmPassword"
-              class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="PhoneNumber">Telefon</label>
-        <input asp-for="PhoneNumber"
-               class="form-control" />
-        <span asp-validation-for="PhoneNumber"
-              class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Registruj se
-    </button>
-
-</form>
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

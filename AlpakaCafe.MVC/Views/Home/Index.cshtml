@@ -1,8 +1,53 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Početna";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="alpaka-hero">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-subtitle">
+            DOBRODOŠLI U NAŠ MALI RAJ
+        </span>
+
+        <h1>
+            ALPAKA <span>CAFE</span>
+        </h1>
+
+        <div class="hero-line"></div>
+
+        <p>
+            Mesto gde se ljubav prema prirodi, druženje sa
+            alpakama i miris omiljene kafe spajaju u
+            jedinstveno iskustvo.
+        </p>
+
+        <p class="hero-description">
+            Pobegnite od svakodnevne gužve, uživajte u
+            prelepom ambijentu i upoznajte
+            naše nežne, radoznale alpake.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="hero-button primary-button">
+                Postanite deo naše priče
+            </a>
+
+            <a asp-controller="Alpaca"
+               asp-action="Index"
+               class="hero-button secondary-button">
+                Zavirite u svet alpaka
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+

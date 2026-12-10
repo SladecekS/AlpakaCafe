@@ -19,7 +19,7 @@ namespace AlpakaCafe.MVC.Controllers
         }
 
         // 1. Prikaz aktivnih alpaka
-        [Authorize]
+
         public async Task<IActionResult> Index()
         {
             var alpacas =
@@ -29,7 +29,7 @@ namespace AlpakaCafe.MVC.Controllers
         }
 
         // 2. Detalji alpake
-        [Authorize]
+
         public async Task<IActionResult> Details(int id)
         {
             var alpaca =

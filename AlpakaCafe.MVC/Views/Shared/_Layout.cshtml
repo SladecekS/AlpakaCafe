@@ -1,60 +1,160 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿
+<!DOCTYPE html>
+<html lang="sr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AlpakaCafe.MVC</title>
+
+    <title>@ViewData["Title"] - Alpaka Cafe</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/AlpakaCafe.MVC.styles.css" asp-append-version="true" />
 </head>
+
 <body>
+
+    <!-- NAVIGACIJA -->
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">AlpakaCafe.MVC</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg alpaka-navbar">
+            <div class="container">
+
+                <!-- FAVICON -->
+                <link rel="icon"
+                      type="image/png"
+                      href="~/images/logo.png"
+                      asp-append-version="true" />
+
+                <!-- LOGO -->
+                <a class="navbar-brand alpaka-logo"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   aria-label="Alpaka Cafe - Početna">
+                    <img src="~/images/logo.png"
+                         alt="Alpaka Cafe logo"
+                         class="header-logo" />
+                </a>
+
+                <!-- MOBILE MENU -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#alpakaNavigation"
+                        aria-controls="alpakaNavigation"
+                        aria-expanded="false"
+                        aria-label="Otvori navigaciju">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <!-- NAVIGATION LINKS -->
+                <div class="collapse navbar-collapse" id="alpakaNavigation">
+
+                    <ul class="navbar-nav mx-auto">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Početna
+                            </a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+                                Privatnost
+                            </a>
                         </li>
+
                     </ul>
-                    <ul class="navbar-nav">
+
+                    <!-- USER ACTIONS -->
+                    <ul class="navbar-nav align-items-lg-center">
+
                         @if (User.Identity != null && User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                                    <button type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post">
+                                    <button type="submit" class="btn alpaka-logout">
+                                        Odjava
+                                    </button>
                                 </form>
                             </li>
                         }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Account"
+                                   asp-action="Login">
+                                    Prijava
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="btn alpaka-register"
+                                   asp-controller="Account"
+                                   asp-action="Register">
+                                    Registracija
+                                </a>
+                            </li>
+                        }
+
                     </ul>
+
                 </div>
+
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - AlpakaCafe.MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <!-- GLAVNI SADRZAJ -->
+    <main role="main" class="alpaka-main">
+
+        <div class="container py-4">
+
+            @RenderBody()
+
         </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="alpaka-footer">
+
+        <div class="container text-center">
+
+            <div class="footer-brand">
+                ☕ Alpaka Cafe
+            </div>
+
+            <p>
+                Mesto gde priroda, mir i kafa postaju jedno.
+            </p>
+
+            <div class="footer-bottom">
+                &copy; @DateTime.Now.Year Alpaka Cafe
+                | Sva prava zadržana
+            </div>
+
+        </div>
+
     </footer>
+
+    <!-- SCRIPTS -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

@@ -1,35 +1,67 @@
 ﻿@model AlpakaCafe.MVC.ViewModels.LoginViewModel
 
-<h2>Prijava</h2>
+@{
+    ViewData["Title"] = "Prijava";
+}
 
-<form asp-action="Login" method="post">
+<section class="account-page">
+    <div class="account-card">
 
-    <div asp-validation-summary="ModelOnly"
-         class="text-danger"></div>
+        <div class="account-heading">
+            <h1>Dobro došli nazad!</h1>
+            <p class="account-subtitle">
+                Prijavite se i nastavite svoju Alpaka Cafe priču.
+            </p>
+        </div>
 
-    <div class="form-group">
-        <label asp-for="Email"></label>
-        <input asp-for="Email" class="form-control" />
-        <span asp-validation-for="Email"
-              class="text-danger"></span>
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="Unesite email adresu" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password">Lozinka</label>
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="Unesite lozinku" />
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Prijavi se
+            </button>
+
+        </form>
+
+        <div class="account-footer">
+            <p>
+                Nemate nalog?
+                <a asp-controller="Account"
+                   asp-action="Register">
+                    Registrujte se
+                </a>
+            </p>
+        </div>
+
     </div>
+</section>
 
-    <div class="form-group">
-        <label asp-for="Password"></label>
-        <input asp-for="Password"
-               type="password"
-               class="form-control" />
-        <span asp-validation-for="Password"
-              class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-primary">
-        Login
-    </button>
-
-</form>
-
-<p>
-    Nemaš nalog?
-    <a asp-action="Register">Registruj se</a>
-</p>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
