@@ -1,65 +1,84 @@
 ﻿@model AlpakaCafe.DAL.Models.TimeSlot
 
-<h2>Izmena termina</h2>
+@{
+    ViewData["Title"] = "Izmena termina";
+}
 
-<form asp-action="Edit" method="post">
+<div class="edit-time-page">
+    <div class="edit-time-card">
 
-    @Html.AntiForgeryToken()
+        <div class="edit-time-heading">
+            <span class="edit-time-eyebrow">ALPAKA CAFE</span>
+            <h1>Izmena termina</h1>
+            <p>Izmenite podatke o terminu i sačuvajte promene.</p>
+        </div>
 
-    <input type="hidden" asp-for="TimeSlotId" />
+        <form asp-action="Edit" method="post">
 
-    <div asp-validation-summary="ModelOnly"
-         class="text-danger"></div>
+            @Html.AntiForgeryToken()
 
-    <div class="mb-3">
-        <label asp-for="StartDate">
-            Datum i vreme početka
-        </label>
+            <input type="hidden" asp-for="TimeSlotId" />
 
-        <input asp-for="StartDate"
-               type="datetime-local"
-               class="form-control" />
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3">
+            </div>
 
-        <span asp-validation-for="StartDate"
-              class="text-danger"></span>
+            <div class="mb-4">
+                <label asp-for="StartDate" class="form-label">
+                    Datum i vreme početka
+                </label>
+
+                <input asp-for="StartDate"
+                       type="datetime-local"
+                       class="form-control" />
+
+                <span asp-validation-for="StartDate"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="EndDate" class="form-label">
+                    Datum i vreme završetka
+                </label>
+
+                <input asp-for="EndDate"
+                       type="datetime-local"
+                       class="form-control" />
+
+                <span asp-validation-for="EndDate"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Capacity" class="form-label">
+                    Kapacitet
+                </label>
+
+                <input asp-for="Capacity"
+                       type="number"
+                       min="1"
+                       class="form-control" />
+
+                <span asp-validation-for="Capacity"
+                      class="text-danger">
+                </span>
+            </div>
+
+            <div class="edit-time-buttons">
+                <a asp-action="Index" class="edit-time-back">
+                    Nazad
+                </a>
+
+                <button type="submit" class="edit-time-submit">
+                    Sačuvaj izmene
+                </button>
+            </div>
+
+        </form>
     </div>
-
-    <div class="mb-3">
-        <label asp-for="EndDate">
-            Datum i vreme završetka
-        </label>
-
-        <input asp-for="EndDate"
-               type="datetime-local"
-               class="form-control" />
-
-        <span asp-validation-for="EndDate"
-              class="text-danger"></span>
-    </div>
-
-    <div class="mb-3">
-        <label asp-for="Capacity">
-            Kapacitet
-        </label>
-
-        <input asp-for="Capacity"
-               type="number"
-               min="1"
-               class="form-control" />
-
-        <span asp-validation-for="Capacity"
-              class="text-danger"></span>
-    </div>
-
-    <button type="submit" class="btn btn-success">
-        Sačuvaj izmene
-    </button>
-
-    <a asp-action="Index" class="btn btn-secondary">
-        Nazad
-    </a>
-
-</form>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

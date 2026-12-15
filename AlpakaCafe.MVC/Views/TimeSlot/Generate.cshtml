@@ -4,20 +4,24 @@
     ViewData["Title"] = "Generisanje termina";
 }
 
-<h2 class="mb-4">Automatsko generisanje termina</h2>
+<div class="generate-page">
+    <div class="generate-card">
 
-<div class="card shadow-sm">
-    <div class="card-body">
+        <div class="generate-heading">
+            <span class="generate-eyebrow">ALPAKA CAFE</span>
+            <h1>Automatsko generisanje termina</h1>
+            <p>Organizujte termine i pripremite raspored za svoje goste.</p>
+        </div>
 
         <form asp-action="Generate" method="post">
 
             @Html.AntiForgeryToken()
 
             <div asp-validation-summary="All"
-                 class="text-danger mb-3">
+                 class="text-danger generate-validation mb-3">
             </div>
 
-            <div class="mb-3">
+            <div class="mb-4">
                 <label asp-for="Date" class="form-label">
                     Datum
                 </label>
@@ -27,14 +31,13 @@
                        class="form-control" />
 
                 <span asp-validation-for="Date"
-                      class="text-danger"></span>
+                      class="text-danger">
+                </span>
             </div>
 
             <div class="row">
-
-                <div class="col-md-6 mb-3">
-                    <label asp-for="StartTime"
-                           class="form-label">
+                <div class="col-md-6 mb-4">
+                    <label asp-for="StartTime" class="form-label">
                         Početak radnog vremena
                     </label>
 
@@ -43,12 +46,12 @@
                            class="form-control" />
 
                     <span asp-validation-for="StartTime"
-                          class="text-danger"></span>
+                          class="text-danger">
+                    </span>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <label asp-for="EndTime"
-                           class="form-label">
+                <div class="col-md-6 mb-4">
+                    <label asp-for="EndTime" class="form-label">
                         Kraj radnog vremena
                     </label>
 
@@ -57,14 +60,13 @@
                            class="form-control" />
 
                     <span asp-validation-for="EndTime"
-                          class="text-danger"></span>
+                          class="text-danger">
+                    </span>
                 </div>
-
             </div>
 
-            <div class="mb-3">
-                <label asp-for="DurationMinutes"
-                       class="form-label">
+            <div class="mb-4">
+                <label asp-for="DurationMinutes" class="form-label">
                     Trajanje jednog termina
                 </label>
 
@@ -76,12 +78,12 @@
                 </select>
 
                 <span asp-validation-for="DurationMinutes"
-                      class="text-danger"></span>
+                      class="text-danger">
+                </span>
             </div>
 
-            <div class="mb-3">
-                <label asp-for="Capacity"
-                       class="form-label">
+            <div class="mb-4">
+                <label asp-for="Capacity" class="form-label">
                     Kapacitet po terminu
                 </label>
 
@@ -91,20 +93,21 @@
                        class="form-control" />
 
                 <span asp-validation-for="Capacity"
-                      class="text-danger"></span>
+                      class="text-danger">
+                </span>
             </div>
 
-            <button type="submit" class="btn btn-success">
-                Generiši termine
-            </button>
+            <div class="generate-buttons">
+                <button type="submit" class="generate-submit">
+                    Generiši termine
+                </button>
 
-            <a asp-action="Index"
-               class="btn btn-secondary">
-                Nazad
-            </a>
+                <a asp-action="Index" class="generate-back">
+                    Nazad
+                </a>
+            </div>
 
         </form>
-
     </div>
 </div>
 

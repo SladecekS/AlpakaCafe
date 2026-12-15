@@ -4,8 +4,13 @@
     ViewData["Title"] = "Sve recenzije";
 }
 
-<div class="container mt-4">
-    <h2 class="mb-4">Recenzije naših gostiju</h2>
+<div class="container reviews-page">
+
+    <div class="reviews-heading">
+        <span class="reviews-eyebrow">ALPAKA CAFE</span>
+        <h2>Recenzije naših gostiju</h2>
+        <p>Pročitajte utiske naših gostiju i njihova iskustva sa alpakama.</p>
+    </div>
 
     @if (TempData["Success"] != null)
     {
@@ -27,14 +32,10 @@
             @foreach (var review in Model)
             {
                 <div class="col-md-6 col-lg-4 mb-4">
-                    <div class="card shadow-sm h-100">
+                    <div class="card review-card h-100">
                         <div class="card-body">
 
-                            <h5 class="card-title">
-                                Recenzija #@review.ReviewId
-                            </h5>
-
-                            <p class="text-warning fs-5 mb-2">
+                            <div class="review-stars">
                                 @for (int i = 1; i <= 5; i++)
                                 {
                                     if (i <= review.Rating)
@@ -43,39 +44,30 @@
                                     }
                                     else
                                     {
-                                        <span class="text-secondary">☆</span>
+                                        <span class="empty-star">☆</span>
                                     }
                                 }
-                            </p>
+                            </div>
 
-                            <p>
-                                <strong>Ocena:</strong>
-                                @review.Rating / 5
-                            </p>
+                            <div class="review-rating">
+                                Ocena: <strong>@review.Rating / 5</strong>
+                            </div>
 
-                            <p>
+                            <p class="review-comment">
                                 @review.Comment
                             </p>
 
-                            <hr />
+                            <div class="review-footer">
+                                <p>
+                                    <strong>Korisnik:</strong>
+                                    @review.User.Email
+                                </p>
 
-                            <p class="text-muted small">
-                                Korisnik: #@review.UserId
-                            </p>
-
-                            <p class="text-muted small">
-                                Rezervacija: #@review.ReservationId
-                            </p>
-
-                            <p class="text-muted small">
-                                Datum: @review.Created.ToString("dd.MM.yyyy.")
-                            </p>
-
-                            <a asp-action="Details"
-                               asp-route-id="@review.ReviewId"
-                               class="btn btn-outline-primary">
-                                Detalji
-                            </a>
+                                <p>
+                                    <strong>Datum:</strong>
+                                    @review.Created.ToString("dd.MM.yyyy.")
+                                </p>
+                            </div>
 
                         </div>
                     </div>
@@ -85,8 +77,10 @@
     }
     else
     {
-        <div class="alert alert-info">
-            Trenutno nema recenzija.
+        <div class="reviews-empty">
+            <span>🌿</span>
+            <h4>Još uvek nema recenzija</h4>
+            <p>Budite prvi koji će podeliti svoje iskustvo sa nama!</p>
         </div>
     }
 </div>

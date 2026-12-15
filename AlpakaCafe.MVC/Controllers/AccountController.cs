@@ -117,10 +117,10 @@ namespace AlpakaCafe.MVC.Controllers
 
             if (user.Role.Name == "Admin")
             {
-                return RedirectToAction("Index", "Admin");
+                return RedirectToAction("AdminDashboard", "Home");
             }
 
-            return RedirectToAction("Index", "Home");
+            return RedirectToAction("Dashboard", "Home");
         }
 
         [HttpPost]

@@ -1,70 +1,99 @@
 ﻿@model AlpakaCafe.DAL.Models.TimeSlot
 
 @{
+    ViewData["Title"] = "Detalji termina";
     int availablePlaces = ViewBag.AvailablePlaces ?? 0;
 }
 
-<h2>Detalji termina</h2>
+<div class="time-details-page">
+    <div class="time-details-card">
 
-<div class="card p-3 mb-3">
-    <p>
-        <strong>Početak:</strong>
-        @Model.StartDate.ToString("dd.MM.yyyy HH:mm")
-    </p>
+        <h1>Detalji termina</h1>
+        <p class="time-details-subtitle">
+            Pogledajte detalje termina i rezervišite svoje mesto.
+        </p>
 
-    <p>
-        <strong>Završetak:</strong>
-        @Model.EndDate.ToString("dd.MM.yyyy HH:mm")
-    </p>
+        <div class="time-info">
+            <div class="time-info-item">
+                <span class="time-info-icon">📅</span>
+                <div>
+                    <strong>Početak</strong>
+                    <p>@Model.StartDate.ToString("dd.MM.yyyy. HH:mm")</p>
+                </div>
+            </div>
 
-    <p>
-        <strong>Kapacitet:</strong>
-        @Model.Capacity
-    </p>
+            <div class="time-info-item">
+                <span class="time-info-icon">🕒</span>
+                <div>
+                    <strong>Završetak</strong>
+                    <p>@Model.EndDate.ToString("dd.MM.yyyy. HH:mm")</p>
+                </div>
+            </div>
 
-    <p class="mb-0">
-        <strong>Slobodna mesta:</strong>
-        @availablePlaces
-    </p>
-</div>
+            <div class="time-info-item">
+                <span class="time-info-icon">👥</span>
+                <div>
+                    <strong>Kapacitet</strong>
+                    <p>@Model.Capacity mesta</p>
+                </div>
+            </div>
 
-@if (availablePlaces > 0)
-{
-    <form asp-controller="TimeSlot" asp-action="Book" method="post" class="card p-3 mb-3">
-        @Html.AntiForgeryToken()
-        <input type="hidden" name="timeSlotId" value="@Model.TimeSlotId" />
-
-        <div class="mb-3">
-            <label for="numberOfPeople" class="form-label">
-                Broj osoba
-            </label>
-            <input type="number"
-                   id="numberOfPeople"
-                   name="numberOfPeople"
-                   class="form-control"
-                   value="1"
-                   min="1"
-                   max="@availablePlaces"
-                   required />
+            <div class="time-info-item">
+                <span class="time-info-icon">🌿</span>
+                <div>
+                    <strong>Slobodna mesta</strong>
+                    <p>@availablePlaces mesta</p>
+                </div>
+            </div>
         </div>
 
-        <div>
-            <button type="submit" class="btn btn-success">
-                Rezerviši termin
-            </button>
-            <a asp-action="Index" class="btn btn-secondary">
+        @if (availablePlaces > 0)
+        {
+            <form asp-controller="TimeSlot"
+                  asp-action="Book"
+                  method="post"
+                  class="time-booking-form">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="timeSlotId"
+                       value="@Model.TimeSlotId" />
+
+                <div class="mb-4">
+                    <label for="numberOfPeople" class="form-label">
+                        Broj osoba
+                    </label>
+
+                    <input type="number"
+                           id="numberOfPeople"
+                           name="numberOfPeople"
+                           class="form-control"
+                           value="1"
+                           min="1"
+                           max="@availablePlaces"
+                           required />
+                </div>
+
+                <button type="submit" class="time-book-button">
+                    Rezerviši termin
+                </button>
+
+                <a asp-action="Index" class="time-back-button">
+                    Nazad
+                </a>
+            </form>
+        }
+        else
+        {
+            <div class="time-no-places">
+                Nažalost, nema više slobodnih mesta za ovaj termin.
+            </div>
+
+            <a asp-action="Index" class="time-back-button">
                 Nazad
             </a>
-        </div>
-    </form>
-}
-else
-{
-    <div class="alert alert-danger">
-        Nema više slobodnih mesta za ovaj termin.
-    </div>
+        }
 
-    <a asp-action="Index" class="btn btn-secondary">
-        Nazad
-    </a>
-}
+    </div>
+</div>

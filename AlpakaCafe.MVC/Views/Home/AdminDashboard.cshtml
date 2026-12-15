@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Administracija";
+}
+
+<div class="dashboard-page admin-dashboard">
+
+    <section class="dashboard-hero">
+        <div class="dashboard-hero-content">
+            <span class="dashboard-eyebrow">ALPAKA CAFE · ADMINISTRACIJA</span>
+
+            <h1>Dobro došli u administraciju.</h1>
+
+            <p>
+                Upravljajte Alpaka Cafe-om i organizujte
+                svakodnevne aktivnosti na jednom mestu.
+            </p>
+        </div>
+        <div class="dashboard-photo-design">
+            <img src="~/images/login1.jpg" alt="Alpake">
+            <img src="~/images/login2.jpg" alt="Alpake">
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <div class="dashboard-cards">
+
+            <a asp-controller="TimeSlot"
+               asp-action="Generate"
+               class="dashboard-card">
+                <span class="dashboard-card-icon">📅</span>
+                <h3>Kreiranje termina</h3>
+                <p>Kreiranje termina za posetu Alpaca Cafe-a.</p>
+            </a>
+
+            <div class="dashboard-card">
+                <span class="dashboard-card-icon">👥</span>
+                <h3>Korisnici</h3>
+                <p>Pregled registrovanih korisnika.</p>
+            </div>
+
+            <a asp-controller="TimeSlot"
+               asp-action="Index"
+               class="dashboard-card">
+                <span class="dashboard-card-icon">🕒</span>
+                <h3>Termini</h3>
+                <p>Pregled dostupnih termina.</p>
+            </a>
+
+            <a asp-controller="Alpaca"
+               asp-action="Index"
+               class="dashboard-card">
+                <span class="dashboard-card-icon">🦙</span>
+                <h3>Alpake</h3>
+                <p>Pregled naših alpaka.</p>
+            </a>
+
+            <a asp-controller="Review"
+               asp-action="Index"
+               class="dashboard-card">
+                <span class="dashboard-card-icon">⭐</span>
+                <h3>Recenzije</h3>
+                <p>Podelite svoje iskustvo sa nama.</p>
+            </a>
+
+        </div>
+    </section>
+
+</div>
