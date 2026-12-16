@@ -1,0 +1,66 @@
+﻿@model IEnumerable<AlpakaCafe.MVC.ViewModels.AdminUserViewModel>
+
+@{
+    ViewData["Title"] = "Registrovani korisnici";
+}
+
+<div class="users-page">
+    <div class="users-container">
+
+        <div class="users-heading">
+            <span class="users-eyebrow">ALPAKA CAFE · ADMINISTRACIJA</span>
+            <h1>Registrovani korisnici</h1>
+            <p>Pregled svih korisnika registrovanih u aplikaciji.</p>
+        </div>
+
+        <div class="users-count">
+            Ukupan broj korisnika: <strong>@Model.Count()</strong>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="users-table-card">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Ime i prezime</th>
+                            <th>Email</th>
+                            <th>Telefon</th>
+                            <th>Uloga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>@user.Name @user.LastName</td>
+                                <td>@user.Email</td>
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(user.PhoneNumber)
+                                        ? "Nije unet"
+                                        : user.PhoneNumber)
+                                </td>
+                                <td>
+                                    <span class="user-role">@user.RoleName</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="users-empty">
+                Trenutno nema registrovanih korisnika.
+            </div>
+        }
+
+        <a asp-controller="Home"
+           asp-action="AdminDashboard"
+           class="users-back-button">
+            Nazad na administraciju
+        </a>
+
+    </div>
+</div>
