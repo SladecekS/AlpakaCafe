@@ -1,8 +1,5 @@
 ﻿using AlpakaCafe.DAL.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace AlpakaCafe.DAL.Seed
 {

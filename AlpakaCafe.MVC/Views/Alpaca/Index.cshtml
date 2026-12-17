@@ -13,6 +13,17 @@
         </p>
     </div>
 
+    @if (User.Identity == null || !User.Identity.IsAuthenticated)
+    {
+        <div class="alpaca-back-container">
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="alpaca-back-button">
+                ← Nazad na početnu
+            </a>
+        </div>
+    }
+
     @if (TempData["SuccessMessage"] != null)
     {
         <div class="alert alert-success">
@@ -125,5 +136,7 @@
             </a>
         </div>
     }
+
+
 
 </div>

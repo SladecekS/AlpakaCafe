@@ -114,6 +114,17 @@
         </nav>
     </header>
 
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <div class="global-back-container">
+            <button type="button"
+                    class="global-back-button"
+                    onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href='@Url.Action("Dashboard", "Home")'; }">
+                ← Nazad
+            </button>
+        </div>
+    }
+
     <!-- GLAVNI SADRZAJ -->
     <main role="main" class="alpaka-main">
 

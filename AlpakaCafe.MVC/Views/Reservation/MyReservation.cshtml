@@ -1,89 +1,161 @@
 ﻿@model IEnumerable<AlpakaCafe.DAL.Models.Reservation>
 
-<h2>Moje rezervacije</h2>
+@{
+    ViewData["Title"] = "Moje rezervacije";
+}
 
-@if (TempData["Success"] != null)
-{
-    <div class="alert alert-success">
-        @TempData["Success"]
+<div class="my-reservations-page">
+    <div class="my-reservations-container">
+
+        <div class="my-reservations-heading">
+            <span class="my-reservations-eyebrow">ALPAKA CAFE · MOJ NALOG</span>
+            <h1>Moje rezervacije 🦙</h1>
+            <p>Ovde možete pregledati i upravljati svojim rezervacijama.</p>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="reservation-message reservation-success">
+                <span>✓</span>
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="reservation-message reservation-error">
+                <span>!</span>
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (Model == null || !Model.Any())
+        {
+            <div class="reservations-empty">
+                <span>📅</span>
+                <h3>Još uvek nemate rezervacija</h3>
+                <p>Kreirajte svoju prvu rezervaciju i posetite naše alpake!</p>
+                <a asp-controller="TimeSlot"
+                   asp-action="Index"
+                   class="reservation-main-button">
+                    Pogledajte termine
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="reservations-table-card">
+                <div class="reservations-table-heading">
+                    <div>
+                        <h2>Pregled rezervacija</h2>
+                        <p>Sve vaše posete na jednom mestu.</p>
+                    </div>
+                    <span class="reservations-count">
+                        @Model.Count() @(Model.Count() == 1 ? "rezervacija" : "rezervacija")
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="reservations-table">
+                        <thead>
+                            <tr>
+                                <th>Datum termina</th>
+                                <th>Broj osoba</th>
+                                <th>Status</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var reservation in Model)
+                            {
+                                <tr>
+                                    <td class="reservation-date">
+                                        <span class="reservation-date-icon">📅</span>
+                                        @(reservation.TimeSlot?.StartDate.ToString("dd.MM.yyyy. HH:mm") ?? "Nije dostupno")
+                                    </td>
+
+                                    <td>
+                                        <span class="reservation-people">
+                                            👥 @reservation.NumberOfPeople
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        @if (reservation.Status == "Confirmed")
+                                        {
+                                            <span class="reservation-status status-confirmed">
+                                                Potvrđena
+                                            </span>
+                                        }
+                                        else if (reservation.Status == "Cancelled")
+                                        {
+                                            <span class="reservation-status status-cancelled">
+                                                Otkazana
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="reservation-status status-other">
+                                                @reservation.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        <div class="reservation-actions">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@reservation.ReservationId"
+                                               class="reservation-details-button">
+                                                Detalji
+                                            </a>
+
+                                            @if (reservation.Status == "Cancelled")
+                                            {
+                                                <span class="reservation-action-note">
+                                                    Otkazana
+                                                </span>
+                                            }
+                                            else if (reservation.TimeSlot != null &&
+                                                     reservation.TimeSlot.EndDate <= DateTime.Now)
+                                            {
+                                                <a asp-controller="Review"
+                                                   asp-action="Create"
+                                                   asp-route-reservationId="@reservation.ReservationId"
+                                                   class="reservation-review-button">
+                                                    Dodaj recenziju
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <form asp-action="Cancel"
+                                                      asp-route-id="@reservation.ReservationId"
+                                                      method="post"
+                                                      class="d-inline">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <button type="submit"
+                                                            class="reservation-cancel-button">
+                                                        Otkaži
+                                                    </button>
+                                                </form>
+                                            }
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <div class="my-reservations-footer">
+            🤍 Radujemo se vašoj poseti!
+        </div>
+
     </div>
-}
-
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger">
-        @TempData["Error"]
-    </div>
-}
-
-@if (!Model.Any())
-{
-    <p>Trenutno nemate rezervacija.</p>
-}
-else
-{
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Datum termina</th>
-                <th>Broj osoba</th>
-                <th>Status</th>
-                <th>Akcije</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach (var reservation in Model)
-            {
-                <tr>
-                    <td>
-                        @reservation.TimeSlot?.StartDate
-                    </td>
-
-                    <td>@reservation.NumberOfPeople</td>
-
-                    <td>@reservation.Status</td>
-
-                    <td>
-                        <a asp-action="Details"
-                           asp-route-id="@reservation.ReservationId"
-                           class="btn btn-outline-info btn-sm">
-                            Detalji
-                        </a>
-
-                        @if (reservation.Status == "Cancelled")
-                        {
-                            <span class="text-muted">
-                                Otkazana
-                            </span>
-                        }
-                        else if (reservation.TimeSlot.EndDate <= DateTime.Now)
-                        {
-                            <a asp-controller="Review"
-                               asp-action="Create"
-                               asp-route-reservationId="@reservation.ReservationId"
-                               class="btn btn-success btn-sm">
-                                Dodaj recenziju
-                            </a>
-                        }
-                        else
-                        {
-                            <form asp-action="Cancel"
-                                  asp-route-id="@reservation.ReservationId"
-                                  method="post"
-                                  class="d-inline">
-
-                                @Html.AntiForgeryToken()
-
-                                <button type="submit"
-                                        class="btn btn-danger btn-sm">
-                                    Otkaži
-                                </button>
-                            </form>
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+</div>

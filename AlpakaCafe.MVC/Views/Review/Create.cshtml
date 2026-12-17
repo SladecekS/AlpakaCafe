@@ -2,77 +2,87 @@
     ViewData["Title"] = "Dodaj recenziju";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-7">
+<div class="review-create-page">
+    <div class="review-create-container">
 
-            <div class="card shadow">
-                <div class="card-header">
-                    <h3>Ostavi recenziju</h3>
-                </div>
+        <div class="review-create-heading">
+            <span class="review-eyebrow">ALPAKA CAFE</span>
+            <h1>Vaše iskustvo nam znači</h1>
+            <p>Ostavite recenziju i podelite sa nama utiske o vašoj poseti.</p>
+        </div>
 
-                <div class="card-body">
+        <div class="review-create-card">
 
-                    @if (TempData["Error"] != null)
-                    {
-                        <div class="alert alert-danger">
-                            @TempData["Error"]
-                        </div>
-                    }
-
-                    <form asp-controller="Review"
-                          asp-action="Create"
-                          method="post">
-
-                        @Html.AntiForgeryToken()
-
-                        <input type="hidden"
-                               name="reservationId"
-                               value="@ViewBag.ReservationId" />
-
-                        <div class="mb-3">
-                            <label class="form-label">
-                                Ocena
-                            </label>
-
-                            <select name="rating"
-                                    class="form-select"
-                                    required>
-                                <option value="">Izaberite ocenu</option>
-                                <option value="1">1 - Loše</option>
-                                <option value="2">2 - Dovoljno</option>
-                                <option value="3">3 - Dobro</option>
-                                <option value="4">4 - Vrlo dobro</option>
-                                <option value="5">5 - Odlično</option>
-                            </select>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">
-                                Vaš komentar
-                            </label>
-
-                            <textarea name="comment"
-                                      class="form-control"
-                                      rows="5"
-                                      placeholder="Podelite svoje iskustvo..."
-                                      required></textarea>
-                        </div>
-
-                        <button type="submit"
-                                class="btn btn-primary">
-                            Pošalji recenziju
-                        </button>
-
-                        <a asp-action="MyReviews"
-                           class="btn btn-secondary">
-                            Odustani
-                        </a>
-
-                    </form>
+            <div class="review-create-header">
+                <div class="review-header-icon">✦</div>
+                <div>
+                    <span>VAŠE MIŠLJENJE</span>
+                    <h2>Ostavite recenziju</h2>
                 </div>
             </div>
 
+            <div class="review-create-body">
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="review-error">
+                        @TempData["Error"]
+                    </div>
+                }
+
+                <form asp-controller="Review"
+                      asp-action="Create"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="reservationId"
+                           value="@ViewBag.ReservationId" />
+
+                    <div class="review-form-group">
+                        <label for="rating">Kako biste ocenili svoju posetu?</label>
+
+                        <select id="rating"
+                                name="rating"
+                                class="review-select"
+                                required>
+                            <option value="">Izaberite ocenu</option>
+                            <option value="1">1 - Loše</option>
+                            <option value="2">2 - Dovoljno</option>
+                            <option value="3">3 - Dobro</option>
+                            <option value="4">4 - Vrlo dobro</option>
+                            <option value="5">5 - Odlično</option>
+                        </select>
+
+                        <span class="review-field-hint">
+                            Vaša ocena nam pomaže da budemo još bolji.
+                        </span>
+                    </div>
+
+                    <div class="review-form-group">
+                        <label for="comment">Vaš komentar</label>
+
+                        <textarea id="comment"
+                                  name="comment"
+                                  class="review-textarea"
+                                  rows="6"
+                                  placeholder="Podelite svoje iskustvo, utiske i omiljene trenutke..."
+                                  required></textarea>
+                    </div>
+
+                    <button type="submit" class="review-submit-button">
+                        Pošalji recenziju
+                        <span>→</span>
+                    </button>
+
+                </form>
+            </div>
         </div>
+
+        <p class="review-create-note">
+            Hvala što ste deo naše priče! 🦙
+        </p>
+
     </div>
 </div>

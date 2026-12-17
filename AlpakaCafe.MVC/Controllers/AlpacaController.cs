@@ -143,6 +143,8 @@ namespace AlpakaCafe.MVC.Controllers
                 alpaca.ImageUrl = existingAlpaca.ImageUrl;
             }
 
+            alpaca.IsActive = true;
+
             await _alpacaService.UpdateAlpacaAsync(alpaca);
 
             TempData["SuccessMessage"] =

@@ -1,36 +1,62 @@
 ﻿@model AlpakaCafe.DAL.Models.Reservation
 
-<h2>Detalji rezervacije</h2>
+<div class="reservation-details-page">
+    <div class="reservation-details-container">
 
-<div>
-    <p><strong>Broj rezervacije:</strong> @Model.ReservationId</p>
+        <div class="reservation-details-heading">
+            <span>ALPAKA CAFE</span>
+            <h1>Detalji rezervacije</h1>
+            <p>Radujemo se vašoj poseti!</p>
+        </div>
 
-    <p>
-        <strong>Datum rezervacije:</strong>
-        @Model.ReservationDate
-    </p>
+        <div class="reservation-details-card">
 
-    <p>
-        <strong>Datum termina:</strong>
-        @Model.TimeSlot?.StartDate
-    </p>
+            <div class="reservation-details-header">
+                <span>VAŠA REZERVACIJA</span>
+                <h2>Termin posete</h2>
+            </div>
 
-    <p>
-        <strong>Kraj termina:</strong>
-        @Model.TimeSlot?.EndDate
-    </p>
+            <div class="reservation-details-content">
 
-    <p>
-        <strong>Broj osoba:</strong>
-        @Model.NumberOfPeople
-    </p>
+                <div class="appointment-highlight">
+                    <div class="appointment-date">
+                        <span>DATUM TERMINA</span>
+                        <strong>@Model.TimeSlot.StartDate.ToString("dd.MM.yyyy.")</strong>
+                    </div>
 
-    <p>
-        <strong>Status:</strong>
-        @Model.Status
-    </p>
+                    <div class="appointment-time">
+                        <span>VREME TERMINA</span>
+                        <strong>
+                            @Model.TimeSlot.StartDate.ToString("HH:mm")
+                            –
+                            @Model.TimeSlot.EndDate.ToString("HH:mm")
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="reservation-extra-info">
+
+                    <div class="reservation-info-item">
+                        <span class="reservation-info-icon">👥</span>
+                        <div>
+                            <span>Broj osoba</span>
+                            <strong>@Model.NumberOfPeople</strong>
+                        </div>
+                    </div>
+
+                    <div class="reservation-info-item">
+                        <span class="reservation-info-icon">✓</span>
+                        <div>
+                            <span>Status rezervacije</span>
+                            <strong class="reservation-status @(Model.Status == "Confirmed" ? "status-confirmed" : "status-cancelled")">
+                                @(Model.Status == "Confirmed" ? "Potvrđena" : "Otkazana")
+                            </strong>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
-
-<a asp-action="MyReservation">
-    Nazad na moje rezervacije
-</a>

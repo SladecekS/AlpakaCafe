@@ -2,8 +2,9 @@ using AlpakaCafe.BLL;
 using AlpakaCafe.BLL.Interfaces;
 using AlpakaCafe.BLL.Services;
 using AlpakaCafe.DAL;
-using Microsoft.EntityFrameworkCore;
+using AlpakaCafe.DAL.Seed;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,14 +28,15 @@ builder.Services.AddScoped<IReservationService, ReservationService>();
 builder.Services.AddScoped<IReviewService, ReviewService>();
 builder.Services.AddScoped<ITimeSlotService, TimeSlotService>();
 
-
-//builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
-
-
-
-
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider
+        .GetRequiredService<AlpakaCafeDbContext>();
+
+    await DbSeeder.InitializeAsync(context);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

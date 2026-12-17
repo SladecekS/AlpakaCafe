@@ -1,6 +1,4 @@
-/* ========================================
-   ALPAKA CAFE - GLOBAL DESIGN
-   ======================================== */
+/* ALPAKA CAFE - GLOBAL DESIGN */
 
 :root {
   --alpaka-cream: #F5F0E6;
@@ -20,14 +18,10 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", sans-serif;
   color: var(--alpaka-brown);
   background-color: var(--alpaka-cream);
 }
-
-/* ========================================
-   ALPAKA CAFE - HEADER LOGO
-   ======================================== */
 
 .alpaka-navbar {
   min-height: 100px;
@@ -74,8 +68,6 @@ body {
   transform: translateY(-2px);
 }
 
-/* Mobilni prikaz */
-
 @media (max-width: 767px) {
   .alpaka-navbar {
     min-height: 80px;
@@ -92,11 +84,6 @@ body {
   }
 }
 
-
-/* ========================================
-   MAIN CONTENT
-   ======================================== */
-
 .alpaka-main {
   padding: 0;
   min-height: 60vh;
@@ -107,10 +94,6 @@ body {
   padding: 0;
   margin: 0;
 }
-
-/* ========================================
-   HERO - NASLOVNA FOTOGRAFIJA
-   ======================================== */
 
 .alpaka-hero {
   position: relative;
@@ -123,7 +106,7 @@ body {
   padding: 60px 20px;
   overflow: hidden;
 
-  background-image: url('/images/alpacas-background.jpg');
+  background-image: url("/images/alpacas-background.jpg");
   background-size: cover;
   background-position: center 65%;
   background-repeat: no-repeat;
@@ -190,10 +173,6 @@ body {
   color: #F5F0E6;
 }
 
-/* ========================================
-   HERO DUGMAD
-   ======================================== */
-
 .hero-buttons {
   display: flex;
   justify-content: center;
@@ -234,10 +213,6 @@ body {
   color: var(--alpaka-brown);
 }
 
-/* ========================================
-   SCROLL INDIKATOR
-   ======================================== */
-
 .hero-scroll {
   position: absolute;
   bottom: 15px;
@@ -254,10 +229,6 @@ body {
   font-size: 10px;
   letter-spacing: 2px;
 }
-
-/* ========================================
-   O NAMA SEKCIJA
-   ======================================== */
 
 .about-section {
   padding: 65px 25px;
@@ -286,10 +257,6 @@ body {
   font-size: 16px;
   line-height: 1.8;
 }
-
-/* ========================================
-   KARTICE
-   ======================================== */
 
 .about-features {
   display: flex;
@@ -339,10 +306,6 @@ body {
   margin: 0;
 }
 
-/* ========================================
-   FOOTER
-   ======================================== */
-
 .alpaka-footer {
   background: var(--alpaka-light);
   border-top: 1px solid rgba(104, 118, 83, 0.2);
@@ -371,10 +334,6 @@ body {
   font-size: 12px;
   color: #8A8175;
 }
-
-/* ========================================
-   DUGMAD I LINKOVI
-   ======================================== */
 
 a {
   transition: 0.3s ease;
@@ -406,10 +365,6 @@ a {
   border-color: var(--alpaka-green);
   color: white;
 }
-
-/* ========================================
-   FORME
-   ======================================== */
 
 .form-control,
 .form-select {
@@ -463,10 +418,6 @@ a {
   box-shadow: 0 0 0 4px rgba(104, 118, 83, 0.15);
 }
 
-/* ========================================
-   TABELE
-   ======================================== */
-
 .table {
   width: 100%;
   background-color: #FFFCF5;
@@ -509,10 +460,6 @@ a {
 .table-responsive {
   border-radius: 14px;
 }
-
-/* ========================================
-   RESPONSIVE - TABLETI I TELEFONI
-   ======================================== */
 
 @media (max-width: 991px) {
 
@@ -587,11 +534,6 @@ a {
   }
 
 }
-
-
-/* =================================
-   PRIJAVA I REGISTRACIJA
-   ================================= */
 
 .account-page {
   min-height: calc(100vh - 100px);
@@ -707,11 +649,6 @@ a {
   line-height: 1.6;
 }
 
-
-
-
-/* ===== ALPAKA CAFE DASHBOARD ===== */
-
 .dashboard-page {
   background: #F5F0E6;
   min-height: 100vh;
@@ -750,9 +687,6 @@ a {
   margin-bottom: 18px;
 }
 
-
-/* Fotografije */
-
 .dashboard-photo-design {
   display: grid !important;
   grid-template-columns: 1fr 1fr;
@@ -785,10 +719,6 @@ a {
   border-radius: 0 18px 18px 0 !important;
 }
 
-
-
-/* NASLOV SEKCIJE */
-
 .dashboard-section {
   margin-top: 12px;
 }
@@ -805,8 +735,6 @@ a {
   color: #71685D;
   margin-bottom: 14px;
 }
-
-/* LEPŠE ADMINISTRATORSKE KARTICE */
 
 .dashboard-cards {
   display: grid;
@@ -840,8 +768,6 @@ a {
   color: #E5DCCB;
 }
 
-/* IKONICE */
-
 .dashboard-card-icon {
   grid-column: 1;
   grid-row: 1 / 3;
@@ -850,8 +776,6 @@ a {
   align-items: center;
   justify-content: center;
 }
-
-/* NAZIV DUGMETA */
 
 .dashboard-card h3 {
   grid-column: 2;
@@ -862,8 +786,6 @@ a {
   margin: 0 0 7px 0;
 }
 
-/* OPIS */
-
 .dashboard-card p {
   grid-column: 2;
   grid-row: 2;
@@ -872,8 +794,6 @@ a {
   margin: 0;
   line-height: 1.5;
 }
-
-/* TELEFON */
 
 @media (max-width: 600px) {
   .dashboard-page {
@@ -884,7 +804,6 @@ a {
     font-size: 22px;
   }
 
-
   .dashboard-photo-design {
     gap: 8px;
   }
@@ -892,7 +811,6 @@ a {
   .dashboard-photo-design img {
     height: 260px !important;
   }
-
 
   .dashboard-cards {
     gap: 8px;
@@ -904,7 +822,6 @@ a {
   }
 }
 
-/* Kontejner stranice */
 .timeslot-page {
   max-width: 680px;
   margin: 2rem auto;
@@ -920,7 +837,6 @@ a {
   border-bottom: 2px solid #e6d8c8;
 }
 
-/* Kartica sa detaljima termina */
 .timeslot-page .card {
   background-color: #fcfaf7;
   border: 1px solid #e5d8c9;
@@ -930,7 +846,6 @@ a {
   margin-bottom: 1.5rem !important;
 }
 
-/* Redovi podataka unutar kartice */
 .timeslot-page .card p {
   display: flex;
   justify-content: space-between;
@@ -956,7 +871,6 @@ a {
   font-weight: 600;
 }
 
-/* Forma za rezervaciju */
 .timeslot-page form.card {
   background-color: #ffffff;
   border-color: #dccbb8;
@@ -986,7 +900,6 @@ a {
   outline: none;
 }
 
-/* Dugmad i akcije */
 .timeslot-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1031,7 +944,6 @@ a {
   color: #2f241d;
 }
 
-/* Obaveštenje kad nema slobodnih mesta */
 .timeslot-page .alert-danger {
   border-radius: 12px;
   border: 1px solid #f1b5b5;
@@ -1042,7 +954,6 @@ a {
   margin-bottom: 1rem;
 }
 
-/* Mobilni prikaz */
 @media (max-width: 576px) {
   .timeslot-page .card p {
     flex-direction: column;
@@ -1063,11 +974,6 @@ a {
     text-align: center;
   }
 }
-
-
-/* ========================================
-   DETALJI TERMINA
-   ======================================== */
 
 .time-details-page {
   min-height: 75vh;
@@ -1234,18 +1140,11 @@ a {
   }
 }
 
-
-/* ========================================
-   RECENZIJE - ALPAKA CAFE
-   ======================================== */
-
 .reviews-page {
   max-width: 1200px;
   padding-top: 45px;
   padding-bottom: 60px;
 }
-
-/* NASLOV */
 
 .reviews-heading {
   text-align: center;
@@ -1273,8 +1172,6 @@ a {
   font-size: 16px;
 }
 
-/* KARTICE */
-
 .review-card {
   background: #FFFCF5;
   border: 1px solid #E5DCCB;
@@ -1295,8 +1192,6 @@ a {
   flex-direction: column;
 }
 
-/* ZVEZDICE */
-
 .review-stars {
   font-size: 25px;
   letter-spacing: 3px;
@@ -1308,8 +1203,6 @@ a {
   color: #D8D0C1;
 }
 
-/* OCENA */
-
 .review-rating {
   color: #687653;
   font-size: 15px;
@@ -1320,8 +1213,6 @@ a {
   color: #45543A;
 }
 
-/* KOMENTAR */
-
 .review-comment {
   color: #49392E;
   font-size: 15px;
@@ -1330,8 +1221,6 @@ a {
   margin-bottom: 25px;
   white-space: pre-line;
 }
-
-/* PODACI O KORISNIKU */
 
 .review-footer {
   border-top: 1px solid #E5DCCB;
@@ -1349,8 +1238,6 @@ a {
 .review-footer strong {
   color: #45543A;
 }
-
-/* PRAZNE RECENZIJE */
 
 .reviews-empty {
   text-align: center;
@@ -1374,8 +1261,6 @@ a {
   color: #827969;
 }
 
-/* MOBILNI PRIKAZ */
-
 @media (max-width: 600px) {
   .reviews-page {
     padding: 30px 15px;
@@ -1393,11 +1278,6 @@ a {
     padding: 21px;
   }
 }
-
-
-/* ========================================
-   AUTOMATSKO GENERISANJE TERMINA
-   ======================================== */
 
 .generate-page {
   min-height: 75vh;
@@ -1417,8 +1297,6 @@ a {
   box-shadow: 0 15px 35px rgba(55, 65, 45, 0.16);
   color: #FFFCF5;
 }
-
-/* NASLOV */
 
 .generate-heading {
   text-align: center;
@@ -1447,15 +1325,11 @@ a {
   margin-bottom: 0;
 }
 
-/* LABELS */
-
 .generate-card .form-label {
   color: #FFFCF5;
   font-weight: 600;
   margin-bottom: 9px;
 }
-
-/* INPUT POLJA */
 
 .generate-card .form-control,
 .generate-card .form-select {
@@ -1477,8 +1351,6 @@ a {
   outline: none;
 }
 
-/* VALIDACIJA */
-
 .generate-validation {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 10px;
@@ -1489,8 +1361,6 @@ a {
   color: #FFD0C8 !important;
   font-size: 13px;
 }
-
-/* DUGMAD */
 
 .generate-buttons {
   display: flex;
@@ -1537,8 +1407,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* MOBILNI PRIKAZ */
-
 @media (max-width: 600px) {
   .generate-page {
     padding: 25px 14px;
@@ -1568,11 +1436,6 @@ a {
   }
 }
 
-
-/* ========================================
-   DODAVANJE ALPAKE
-   ======================================== */
-
 .alpaca-create-page {
   min-height: 75vh;
   display: flex;
@@ -1591,8 +1454,6 @@ a {
   box-shadow: 0 15px 35px rgba(55, 65, 45, 0.16);
   color: #FFFCF5;
 }
-
-/* NASLOV */
 
 .alpaca-create-heading {
   text-align: center;
@@ -1621,15 +1482,11 @@ a {
   margin-bottom: 0;
 }
 
-/* LABELS */
-
 .alpaca-create-card .form-label {
   color: #FFFCF5;
   font-weight: 600;
   margin-bottom: 9px;
 }
-
-/* INPUT POLJA */
 
 .alpaca-create-card .form-control {
   background: #FFFCF5;
@@ -1657,8 +1514,6 @@ a {
   outline: none;
 }
 
-/* INFORMACIJE O FAJLU */
-
 .alpaca-file-info {
   display: block;
   color: #D9DDCF;
@@ -1667,14 +1522,10 @@ a {
   line-height: 1.5;
 }
 
-/* VALIDACIJA */
-
 .alpaca-create-card .text-danger {
   color: #FFD0C8 !important;
   font-size: 13px;
 }
-
-/* DUGMAD */
 
 .alpaca-create-buttons {
   display: flex;
@@ -1721,8 +1572,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* MOBILNI PRIKAZ */
-
 @media (max-width: 600px) {
   .alpaca-create-page {
     padding: 25px 14px;
@@ -1752,11 +1601,6 @@ a {
   }
 }
 
-
-/* ========================================
-   IZMENA TERMINA
-   ======================================== */
-
 .edit-time-page {
   min-height: 75vh;
   display: flex;
@@ -1775,8 +1619,6 @@ a {
   box-shadow: 0 15px 35px rgba(55, 65, 45, 0.16);
   color: #FFFCF5;
 }
-
-/* NASLOV */
 
 .edit-time-heading {
   text-align: center;
@@ -1805,15 +1647,11 @@ a {
   margin-bottom: 0;
 }
 
-/* LABELS */
-
 .edit-time-card .form-label {
   color: #FFFCF5;
   font-weight: 600;
   margin-bottom: 9px;
 }
-
-/* INPUT POLJA */
 
 .edit-time-card .form-control {
   background: #FFFCF5;
@@ -1833,14 +1671,10 @@ a {
   outline: none;
 }
 
-/* VALIDACIJA */
-
 .edit-time-card .text-danger {
   color: #FFD0C8 !important;
   font-size: 13px;
 }
-
-/* DUGMAD */
 
 .edit-time-buttons {
   display: flex;
@@ -1888,8 +1722,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* MOBILNI PRIKAZ */
-
 @media (max-width: 600px) {
   .edit-time-page {
     padding: 25px 14px;
@@ -1919,11 +1751,6 @@ a {
   }
 }
 
-
-/* ========================================
-   SLOBODNI TERMINI
-   ======================================== */
-
 .slots-page {
   min-height: 75vh;
   background: #F5F0E6;
@@ -1934,8 +1761,6 @@ a {
   max-width: 1150px;
   margin: 0 auto;
 }
-
-/* NASLOV */
 
 .slots-heading {
   display: flex;
@@ -1988,8 +1813,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* FILTER KARTICA */
-
 .slots-filter-card {
   background: #45543A;
   border-radius: 22px;
@@ -2035,8 +1858,6 @@ a {
   box-shadow: 0 0 0 4px rgba(217, 224, 199, 0.18);
 }
 
-/* FILTER DUGMAD */
-
 .slots-search-button,
 .slots-today-button {
   display: flex;
@@ -2076,8 +1897,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* NASLOV REZULTATA */
-
 .slots-results-heading {
   display: flex;
   justify-content: space-between;
@@ -2109,8 +1928,6 @@ a {
   font-size: 14px;
   font-weight: 600;
 }
-
-/* TABELA */
 
 .slots-table-card {
   background: #FFFCF5;
@@ -2169,8 +1986,6 @@ a {
   font-weight: 700;
 }
 
-/* AKCIJE */
-
 .slot-actions {
   display: flex;
   justify-content: flex-end;
@@ -2224,8 +2039,6 @@ a {
   background: #EBCBC2;
 }
 
-/* PRAZNI TERMINI */
-
 .slots-empty {
   background: #FFFCF5;
   border: 1px solid #E5DCCB;
@@ -2251,8 +2064,6 @@ a {
   color: #827969;
   margin: 0;
 }
-
-/* MOBILNI PRIKAZ */
 
 @media (max-width: 600px) {
   .slots-page {
@@ -2297,16 +2108,9 @@ a {
   }
 }
 
-
-/* ========================================
-   GALERIJA ALPAKA
-   ======================================== */
-
 .container:has(.card-img-top) {
   padding-bottom: 50px;
 }
-
-/* NASLOV GALERIJE */
 
 .container>.text-center h1 {
   color: #45543A;
@@ -2319,8 +2123,6 @@ a {
   color: #827969;
   font-size: 17px;
 }
-
-/* KARTICE */
 
 .container .row.g-4>div>.card {
   background: #FFFCF5;
@@ -2336,8 +2138,6 @@ a {
   box-shadow: 0 13px 28px rgba(73, 57, 46, 0.16) !important;
 }
 
-/* FOTOGRAFIJE */
-
 .container .row.g-4 .card-img-top {
   width: 100%;
   height: 550px !important;
@@ -2350,14 +2150,10 @@ a {
   transform: scale(1.04);
 }
 
-/* DEO BEZ FOTOGRAFIJE */
-
 .container .row.g-4 .bg-light {
   height: 350px !important;
   background: #EAEBDD !important;
 }
-
-/* SADRŽAJ KARTICE */
 
 .container .row.g-4 .card-body {
   padding: 25px 23px;
@@ -2385,8 +2181,6 @@ a {
   margin: 12px 0 22px;
 }
 
-/* DUGME SAZNAJ VIŠE */
-
 .container .row.g-4 .btn-outline-primary {
   background: #687653;
   color: #FFFCF5;
@@ -2404,8 +2198,6 @@ a {
   color: #FFFFFF;
   transform: translateY(-2px);
 }
-
-/* ADMIN DUGMAD */
 
 .container .row.g-4 .btn-warning {
   background: #D9C7A7;
@@ -2434,8 +2226,6 @@ a {
   border-color: #874536;
 }
 
-/* DODAVANJE NOVE ALPAKE */
-
 .container>.text-center.mt-5 .btn-success {
   background: #45543A;
   border: none;
@@ -2451,8 +2241,6 @@ a {
   transform: translateY(-3px);
 }
 
-/* PRAZNA GALERIJA */
-
 .container .alert-info {
   background: #EAEBDD;
   border: 1px solid #D9C7A7;
@@ -2460,8 +2248,6 @@ a {
   border-radius: 14px;
   padding: 20px;
 }
-
-/* MOBILNI PRIKAZ */
 
 @media (max-width: 600px) {
   .container>.text-center h1 {
@@ -2485,8 +2271,6 @@ a {
     font-size: 22px;
   }
 }
-
-/* REGISTROVANI KORISNICI */
 
 .users-page {
   min-height: 100vh;
@@ -2592,4 +2376,1289 @@ a {
 .users-back-button:hover {
   background: #687653;
   color: white;
+}
+
+.alpaca-edit-page {
+  min-height: 100vh;
+  background: #F5F0E6;
+  padding: 40px 15px;
+  color: #49392E;
+}
+
+.alpaca-edit-card {
+  max-width: 750px;
+  margin: 0 auto;
+  background: #45543A;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(73, 57, 46, 0.15);
+}
+
+.alpaca-edit-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.alpaca-edit-eyebrow {
+  color: #D9C7A7;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.alpaca-edit-heading h1 {
+  color: #FFFCF5;
+  font-size: 27px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.alpaca-edit-heading p {
+  color: #E5DCCB;
+  font-size: 14px;
+}
+
+.alpaca-edit-group {
+  margin-bottom: 22px;
+}
+
+.alpaca-edit-group label {
+  display: block;
+  color: #FFFCF5;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.alpaca-edit-group .form-control,
+.alpaca-edit-group .form-select {
+  background: #FFFCF5;
+  border: 1px solid #D9C7A7;
+  border-radius: 10px;
+  padding: 11px 13px;
+  color: #49392E;
+}
+
+.alpaca-edit-group .form-control:focus,
+.alpaca-edit-group .form-select:focus {
+  border-color: #B5C09C;
+  box-shadow: 0 0 0 3px rgba(181, 192, 156, 0.25);
+}
+
+.alpaca-edit-group small {
+  display: block;
+  color: #E5DCCB;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.alpaca-current-image img {
+  width: 100%;
+  max-width: 280px;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid #D9C7A7;
+}
+
+.alpaca-edit-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.alpaca-edit-back,
+.alpaca-edit-submit {
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.alpaca-edit-back {
+  background: #FFFCF5;
+  color: #45543A;
+}
+
+.alpaca-edit-back:hover {
+  background: #E5DCCB;
+  color: #45543A;
+}
+
+.alpaca-edit-submit {
+  background: #B5C09C;
+  color: #45543A;
+}
+
+.alpaca-edit-submit:hover {
+  background: #D0D8BD;
+}
+
+@media (max-width: 600px) {
+  .alpaca-edit-card {
+    padding: 22px 17px;
+  }
+
+  .alpaca-edit-heading h1 {
+    font-size: 22px;
+  }
+
+  .alpaca-edit-buttons {
+    flex-direction: column;
+  }
+
+  .alpaca-edit-buttons a,
+  .alpaca-edit-buttons button {
+    text-align: center;
+    width: 100%;
+  }
+}
+
+.alpaca-details-page {
+  min-height: 100vh;
+  background: #F5F0E6;
+  padding: 55px 20px;
+  color: #49392E;
+}
+
+.alpaca-details-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.alpaca-details-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.alpaca-details-eyebrow {
+  color: #687653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.alpaca-details-heading h1 {
+  color: #45543A;
+  font-size: 34px;
+  font-weight: 750;
+  margin: 12px 0;
+}
+
+.alpaca-details-heading p {
+  color: #71685D;
+  font-size: 15px;
+}
+
+.alpaca-details-card {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  background: #FFFCF5;
+  border: 1px solid #E5DCCB;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(73, 57, 46, 0.10);
+}
+
+.alpaca-details-image {
+  min-height: 550px;
+  overflow: hidden;
+  background: #EAEBDD;
+}
+
+.alpaca-details-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 550px;
+  object-fit: cover;
+  display: block;
+}
+
+.alpaca-details-placeholder {
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
+}
+
+.alpaca-details-content {
+  padding: 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.alpaca-details-label {
+  color: #687653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.alpaca-details-content h2 {
+  color: #45543A;
+  font-size: 36px;
+  font-weight: 750;
+  margin: 12px 0 28px;
+}
+
+.alpaca-details-info {
+  background: #F5F0E6;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 28px;
+}
+
+.alpaca-info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.alpaca-info-icon {
+  font-size: 30px;
+}
+
+.alpaca-info-title {
+  color: #687653;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.alpaca-info-item p {
+  margin: 4px 0 0;
+  color: #49392E;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.alpaca-description {
+  border-top: 1px solid #E5DCCB;
+  padding-top: 25px;
+}
+
+.alpaca-description h3 {
+  color: #45543A;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.alpaca-description p {
+  color: #71685D;
+  font-size: 15px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.alpaca-details-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.alpaca-details-back,
+.alpaca-details-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.alpaca-details-back {
+  background: #EAEBDD;
+  color: #45543A;
+  border: 1px solid #D5DCC8;
+}
+
+.alpaca-details-back:hover {
+  background: #DCE2D2;
+  color: #45543A;
+  transform: translateY(-2px);
+}
+
+.alpaca-details-edit {
+  background: #687653;
+  color: white;
+  border: 1px solid #687653;
+}
+
+.alpaca-details-edit:hover {
+  background: #45543A;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.alpaca-details-footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #687653;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.alpaca-details-footer span {
+  font-size: 22px;
+}
+
+.alpaca-details-footer p {
+  margin-top: 5px;
+}
+
+@media (max-width: 768px) {
+  .alpaca-details-page {
+    padding: 30px 14px;
+  }
+
+  .alpaca-details-heading h1 {
+    font-size: 26px;
+  }
+
+  .alpaca-details-card {
+    grid-template-columns: 1fr;
+  }
+
+  .alpaca-details-image,
+  .alpaca-details-image img,
+  .alpaca-details-placeholder {
+    min-height: 350px;
+    height: 350px;
+  }
+
+  .alpaca-details-content {
+    padding: 25px;
+  }
+
+  .alpaca-details-content h2 {
+    font-size: 29px;
+  }
+
+  .alpaca-details-buttons {
+    flex-direction: column;
+  }
+
+  .alpaca-details-back,
+  .alpaca-details-edit {
+    width: 100%;
+  }
+}
+
+.my-reservations-page {
+  min-height: 100vh;
+  background: #F5F0E6;
+  padding: 50px 20px;
+  color: #49392E;
+}
+
+.my-reservations-container {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.my-reservations-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.my-reservations-eyebrow {
+  color: #687653;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.my-reservations-heading h1 {
+  color: #45543A;
+  font-size: 34px;
+  font-weight: 750;
+  margin: 12px 0;
+}
+
+.my-reservations-heading p {
+  color: #71685D;
+  font-size: 15px;
+}
+
+.reservation-message {
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.reservation-success {
+  background: #E5EBDD;
+  color: #45543A;
+  border: 1px solid #C8D4BC;
+}
+
+.reservation-error {
+  background: #F5E5DF;
+  color: #8A4235;
+  border: 1px solid #E7C9BE;
+}
+
+.reservation-message span {
+  margin-right: 8px;
+  font-weight: 800;
+}
+
+.reservations-table-card {
+  background: #FFFCF5;
+  border: 1px solid #E5DCCB;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(73, 57, 46, 0.08);
+}
+
+.reservations-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.reservations-table-heading h2 {
+  color: #45543A;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.reservations-table-heading p {
+  color: #71685D;
+  font-size: 14px;
+  margin: 0;
+}
+
+.reservations-count {
+  background: #EAEBDD;
+  color: #45543A;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.reservations-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.reservations-table thead th {
+  background: #EAEBDD;
+  color: #45543A;
+  padding: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.reservations-table thead th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.reservations-table thead th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.reservations-table tbody td {
+  padding: 19px 16px;
+  border-bottom: 1px solid #EAE3D6;
+  color: #49392E;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.reservations-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.reservations-table tbody tr:hover {
+  background: #FAF7EF;
+}
+
+.reservation-date {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reservation-date-icon {
+  margin-right: 7px;
+}
+
+.reservation-people {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reservation-status {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-confirmed {
+  background: #E5EBDD;
+  color: #45543A;
+}
+
+.status-cancelled {
+  background: #F3E2DC;
+  color: #914C3F;
+}
+
+.status-other {
+  background: #EEE9DD;
+  color: #71685D;
+}
+
+.reservation-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reservation-details-button,
+.reservation-review-button,
+.reservation-cancel-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.reservation-details-button {
+  background: #EAEBDD;
+  color: #45543A;
+}
+
+.reservation-details-button:hover {
+  background: #DCE2D2;
+  color: #45543A;
+}
+
+.reservation-review-button {
+  background: #687653;
+  color: white;
+}
+
+.reservation-review-button:hover {
+  background: #45543A;
+  color: white;
+}
+
+.reservation-cancel-button {
+  background: #F1E1DB;
+  color: #914C3F;
+}
+
+.reservation-cancel-button:hover {
+  background: #E8CFC5;
+}
+
+.reservation-action-note {
+  color: #8A8176;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.reservations-empty {
+  background: #FFFCF5;
+  border: 1px solid #E5DCCB;
+  border-radius: 20px;
+  padding: 55px 25px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(73, 57, 46, 0.07);
+}
+
+.reservations-empty>span {
+  font-size: 55px;
+}
+
+.reservations-empty h3 {
+  color: #45543A;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 18px 0 10px;
+}
+
+.reservations-empty p {
+  color: #71685D;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.reservation-main-button {
+  display: inline-block;
+  background: #687653;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.reservation-main-button:hover {
+  background: #45543A;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.my-reservations-footer {
+  text-align: center;
+  color: #687653;
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .my-reservations-page {
+    padding: 30px 12px;
+  }
+
+  .my-reservations-heading h1 {
+    font-size: 27px;
+  }
+
+  .reservations-table-card {
+    padding: 16px;
+  }
+
+  .reservations-table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reservations-table {
+    min-width: 750px;
+  }
+
+  .reservations-empty {
+    padding: 40px 18px;
+  }
+}
+
+.global-back-container {
+  max-width: 1200px;
+  margin: 15px auto 0;
+  padding: 0 20px;
+}
+
+.global-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #EAEBDD;
+  color: #45543A;
+  border: 1px solid #D5DCC8;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.global-back-button:hover {
+  background: #687653;
+  color: #FFFCF5;
+  transform: translateX(-3px);
+}
+
+.reservation-details-page {
+  padding: 55px 20px 80px;
+  min-height: 75vh;
+}
+
+.reservation-details-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.reservation-details-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.reservation-details-heading span {
+  color: #687653;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.reservation-details-heading h1 {
+  color: #45543A;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+.reservation-details-heading p {
+  color: #49392E;
+  font-size: 15px;
+}
+
+.reservation-details-card {
+  background: #FFFCF5;
+  border: 1px solid #D9C7A7;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(45, 58, 36, 0.13);
+}
+
+.reservation-details-header {
+  background: #45543A;
+  padding: 28px 35px;
+}
+
+.reservation-details-header span {
+  color: #D9C7A7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.reservation-details-header h2 {
+  color: #FFFCF5;
+  font-size: 26px;
+  font-weight: 750;
+  margin: 8px 0 0;
+}
+
+.reservation-details-content {
+  padding: 30px 35px;
+}
+
+.appointment-highlight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.appointment-date,
+.appointment-time {
+  background: #45543A;
+  border-radius: 17px;
+  padding: 28px 25px;
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.appointment-date span,
+.appointment-time span {
+  color: #D9C7A7;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  margin-bottom: 13px;
+}
+
+.appointment-date strong,
+.appointment-time strong {
+  color: #FFFCF5;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.reservation-extra-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.reservation-info-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: #F5F0E6;
+  border: 1px solid #E5DCCB;
+  border-radius: 15px;
+}
+
+.reservation-info-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #687653;
+  border-radius: 13px;
+  color: #FFFCF5;
+  font-size: 21px;
+}
+
+.reservation-info-item div>span {
+  display: block;
+  color: #687653;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.reservation-info-item div>strong {
+  color: #49392E;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.reservation-status {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 13px !important;
+}
+
+.status-confirmed {
+  background: #DCE5D3;
+  color: #45543A !important;
+}
+
+.status-cancelled {
+  background: #F1DDDA;
+  color: #8B3F36 !important;
+}
+
+.reservation-details-footer {
+  padding: 0 35px 30px;
+}
+
+.reservation-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 23px;
+  background: #45543A;
+  color: #FFFCF5;
+  border: 2px solid #45543A;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.reservation-back-button:hover {
+  background: #687653;
+  border-color: #687653;
+  color: #FFFCF5;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .reservation-details-page {
+    padding: 35px 15px 55px;
+  }
+
+  .reservation-details-heading h1 {
+    font-size: 28px;
+  }
+
+  .reservation-details-header {
+    padding: 24px;
+  }
+
+  .reservation-details-content {
+    padding: 20px;
+  }
+
+  .appointment-highlight,
+  .reservation-extra-info {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-date strong,
+  .appointment-time strong {
+    font-size: 22px;
+  }
+
+  .reservation-details-footer {
+    padding: 0 20px 25px;
+  }
+
+  .reservation-back-button {
+    width: 100%;
+  }
+}
+
+.review-create-page {
+  min-height: 75vh;
+  padding: 55px 20px 80px;
+}
+
+.review-create-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.review-create-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.review-eyebrow {
+  display: inline-block;
+  color: #687653;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.review-create-heading h1 {
+  color: #45543A;
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.review-create-heading p {
+  color: #49392E;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.review-create-card {
+  background: #FFFCF5;
+  border: 1px solid #D9C7A7;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(45, 58, 36, 0.13);
+}
+
+.review-create-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 35px;
+  background: #45543A;
+}
+
+.review-header-icon {
+  width: 53px;
+  height: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #687653;
+  color: #FFFCF5;
+  border-radius: 15px;
+  font-size: 25px;
+}
+
+.review-create-header span {
+  color: #D9C7A7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.review-create-header h2 {
+  color: #FFFCF5;
+  font-size: 24px;
+  font-weight: 750;
+  margin: 6px 0 0;
+}
+
+.review-create-body {
+  padding: 35px;
+}
+
+.review-form-group {
+  margin-bottom: 26px;
+}
+
+.review-form-group label {
+  display: block;
+  color: #45543A;
+  font-size: 15px;
+  font-weight: 750;
+  margin-bottom: 11px;
+}
+
+.review-select,
+.review-textarea {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  background: #F5F0E6;
+  color: #49392E;
+  border: 1px solid #D9C7A7;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  outline: none;
+}
+
+.review-select {
+  cursor: pointer;
+  min-height: 52px;
+}
+
+.review-textarea {
+  min-height: 155px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.review-select:focus,
+.review-textarea:focus {
+  border-color: #687653;
+  background: #FFFCF5;
+  box-shadow: 0 0 0 3px rgba(104, 118, 83, 0.15);
+}
+
+.review-textarea::placeholder {
+  color: #958A78;
+}
+
+.review-field-hint {
+  display: block;
+  color: #687653;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.review-submit-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 22px;
+  background: #45543A;
+  color: #FFFCF5;
+  border: 2px solid #45543A;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.review-submit-button span {
+  font-size: 20px;
+  transition: transform 0.25s ease;
+}
+
+.review-submit-button:hover {
+  background: #687653;
+  border-color: #687653;
+  transform: translateY(-2px);
+}
+
+.review-submit-button:hover span {
+  transform: translateX(5px);
+}
+
+.review-error {
+  padding: 14px 17px;
+  margin-bottom: 25px;
+  background: #F1DDDA;
+  color: #8B3F36;
+  border: 1px solid #D9B7B0;
+  border-radius: 11px;
+  font-size: 14px;
+}
+
+.review-create-note {
+  text-align: center;
+  color: #687653;
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+  .review-create-page {
+    padding: 35px 15px 55px;
+  }
+
+  .review-create-heading h1 {
+    font-size: 27px;
+  }
+
+  .review-create-header {
+    padding: 23px 20px;
+  }
+
+  .review-create-header h2 {
+    font-size: 21px;
+  }
+
+  .review-create-body {
+    padding: 23px 20px;
+  }
+}
+
+.privacy-page {
+  padding: 55px 20px 75px;
+}
+
+.privacy-container {
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 45px 50px;
+  background: #FFFCF5;
+  border: 1px solid #D9C7A7;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(45, 58, 36, 0.10);
+}
+
+.privacy-heading {
+  text-align: center;
+  background: #45543A;
+  padding: 35px 20px;
+  border-radius: 16px;
+  margin-bottom: 35px;
+}
+
+.privacy-heading span {
+  color: #D9C7A7;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.privacy-heading h1 {
+  color: #FFFCF5;
+  font-size: 34px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.privacy-heading p {
+  color: #E5E8DD;
+  margin: 0;
+}
+
+.privacy-section {
+  padding: 20px 0;
+  border-bottom: 1px solid #E5DCCB;
+}
+
+.privacy-section h2 {
+  color: #45543A;
+  font-size: 20px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+
+.privacy-section p,
+.privacy-section li {
+  color: #49392E;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.privacy-section ul {
+  padding-left: 23px;
+}
+
+.privacy-section li::marker {
+  color: #687653;
+}
+
+.privacy-footer {
+  text-align: center;
+  padding-top: 30px;
+  color: #687653;
+}
+
+.privacy-footer strong {
+  font-size: 19px;
+}
+
+.privacy-footer p {
+  margin-top: 8px;
+  color: #49392E;
+}
+
+@media (max-width: 600px) {
+  .privacy-page {
+    padding: 30px 15px;
+  }
+
+  .privacy-container {
+    padding: 22px;
+  }
+
+  .privacy-heading h1 {
+    font-size: 27px;
+  }
+
+  .privacy-section h2 {
+    font-size: 18px;
+  }
+}
+
+.alpaca-back-container {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 20px;
+  padding: 0;
+  text-align: left;
+}
+
+.alpaca-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: #EAEBDD;
+  color: #45543A;
+  border: 1px solid #D5DCC8;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.alpaca-back-button:hover {
+  background: #687653;
+  color: #FFFCF5;
+  transform: translateX(-3px);
+}
+
+@media (max-width: 600px) {
+  .alpaca-back-container {
+    margin-bottom: 18px;
+  }
 }
