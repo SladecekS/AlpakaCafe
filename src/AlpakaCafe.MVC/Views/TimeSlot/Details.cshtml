@@ -1,8 +1,8 @@
-﻿@model AlpakaCafe.DAL.Models.TimeSlot
+﻿@model AlpakaCafe.MVC.ViewModels.TimeSlotViewModel
 
 @{
     ViewData["Title"] = "Detalji termina";
-    int availablePlaces = ViewBag.AvailablePlaces ?? 0;
+    int availablePlaces = Model.AvailablePlaces;
 }
 
 <div class="time-details-page">

@@ -1,5 +1,4 @@
 ﻿using AlpakaCafe.BLL.Interfaces;
-using AlpakaCafe.DAL.Models;
 using AlpakaCafe.MVC.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -35,9 +34,20 @@ namespace AlpakaCafe.MVC.Controllers
                 .Where(t => t.StartDate.Date == selectedDate)
                 .ToList();
 
+            var model = filteredTimeSlots.Select(t => new TimeSlotViewModel
+            {
+                TimeSlotId = t.TimeSlotId,
+                StartDate = t.StartDate,
+                EndDate = t.EndDate,
+                Capacity = t.Capacity,
+                AvailablePlaces = t.Capacity - t.Reservations
+                .Where(r => r.Status == "Confirmed")
+                .Sum(r => r.NumberOfPeople)
+                }).ToList();
+
             ViewBag.SelectedDate = selectedDate.ToString("yyyy-MM-dd");
 
-            return View(filteredTimeSlots);
+            return View(model);
         }
 
 
@@ -60,10 +70,16 @@ namespace AlpakaCafe.MVC.Controllers
                 .Where(r => r.Status == "Confirmed")
                 .Sum(r => r.NumberOfPeople);
 
-            ViewBag.AvailablePlaces =
-                timeSlot.Capacity - reservedPlaces;
+            var model = new TimeSlotViewModel
+            {
+                TimeSlotId = timeSlot.TimeSlotId,
+                StartDate = timeSlot.StartDate,
+                EndDate = timeSlot.EndDate,
+                Capacity = timeSlot.Capacity,
+                AvailablePlaces = timeSlot.Capacity - reservedPlaces
+            };
 
-            return View(timeSlot);
+            return View(model);
         }
 
         [HttpPost]
@@ -118,32 +134,40 @@ namespace AlpakaCafe.MVC.Controllers
             if (timeSlot == null)
                 return NotFound();
 
-            return View(timeSlot);
+            var model = new TimeSlotViewModel
+            {
+                TimeSlotId = timeSlot.TimeSlotId,
+                StartDate = timeSlot.StartDate,
+                EndDate = timeSlot.EndDate,
+                Capacity = timeSlot.Capacity
+            };
+
+            return View(model);
         }
 
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, TimeSlot timeSlot)
+        public async Task<IActionResult> Edit(int id, TimeSlotViewModel model)
         {
-            if (id != timeSlot.TimeSlotId)
+            if (id != model.TimeSlotId)
                 return BadRequest();
 
-            if (timeSlot.StartDate <= DateTime.Now)
+            if (model.StartDate <= DateTime.Now)
             {
                 ModelState.AddModelError(
                     "StartDate",
                     "Početak termina mora biti u budućnosti.");
             }
 
-            if (timeSlot.EndDate <= timeSlot.StartDate)
+            if (model.EndDate <= model.StartDate)
             {
                 ModelState.AddModelError(
                     "EndDate",
                     "Završetak mora biti posle početka.");
             }
 
-            if (timeSlot.Capacity <= 0)
+            if (model.Capacity <= 0)
             {
                 ModelState.AddModelError(
                     "Capacity",
@@ -151,7 +175,15 @@ namespace AlpakaCafe.MVC.Controllers
             }
 
             if (!ModelState.IsValid)
-                return View(timeSlot);
+                return View(model);
+
+            var timeSlot = new AlpakaCafe.DAL.Models.TimeSlot
+            {
+                TimeSlotId = model.TimeSlotId,
+                StartDate = model.StartDate,
+                EndDate = model.EndDate,
+                Capacity = model.Capacity
+            };
 
             await _timeSlotService.UpdateTimeSlotAsync(timeSlot);
 

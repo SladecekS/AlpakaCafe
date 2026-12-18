@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AlpakaCafe.DAL.Models.TimeSlot>
+﻿@model IEnumerable<AlpakaCafe.MVC.ViewModels.TimeSlotViewModel>
 
 @{
     ViewData["Title"] = "Slobodni termini";
@@ -140,11 +140,8 @@
                         <tbody>
                             @foreach (var slot in Model)
                             {
-                                int reservedPlaces = slot.Reservations
-                                    .Where(r => r.Status == "Confirmed")
-                                    .Sum(r => r.NumberOfPeople);
+                                int remainingPlaces = @slot.AvailablePlaces;
 
-                                int remainingPlaces = slot.Capacity - reservedPlaces;
 
                                 <tr>
                                     <td>
