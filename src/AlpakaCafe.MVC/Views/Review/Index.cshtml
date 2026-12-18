@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AlpakaCafe.DAL.Models.Review>
+﻿@model IEnumerable<AlpakaCafe.MVC.ViewModels.ReviewViewModel>
 
 @{
     ViewData["Title"] = "Sve recenzije";
@@ -60,7 +60,7 @@
                             <div class="review-footer">
                                 <p>
                                     <strong>Korisnik:</strong>
-                                    @review.User.Email
+                                    @review.UserEmail
                                 </p>
 
                                 <p>

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<AlpakaCafe.DAL.Models.Reservation>
+﻿@model IEnumerable<AlpakaCafe.MVC.ViewModels.ReservationViewModel>
 
 @{
     ViewData["Title"] = "Moje rezervacije";
@@ -72,7 +72,7 @@
                                 <tr>
                                     <td class="reservation-date">
                                         <span class="reservation-date-icon">📅</span>
-                                        @(reservation.TimeSlot?.StartDate.ToString("dd.MM.yyyy. HH:mm") ?? "Nije dostupno")
+                                        @(reservation.StartDate?.ToString("dd.MM.yyyy. HH:mm") ?? "Nije dostupno")
                                     </td>
 
                                     <td>
@@ -117,8 +117,8 @@
                                                     Otkazana
                                                 </span>
                                             }
-                                            else if (reservation.TimeSlot != null &&
-                                                     reservation.TimeSlot.EndDate <= DateTime.Now)
+                                            else if (reservation.EndDate.HasValue &&
+                                                     reservation.EndDate.Value <= DateTime.Now)
                                             {
                                                 <a asp-controller="Review"
                                                    asp-action="Create"

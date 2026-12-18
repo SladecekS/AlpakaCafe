@@ -1,7 +1,8 @@
 ﻿using AlpakaCafe.BLL.Interfaces;
+using AlpakaCafe.MVC.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
 
 namespace AlpakaCafe.MVC.Controllers
 {
@@ -14,6 +15,18 @@ namespace AlpakaCafe.MVC.Controllers
             IReservationService reservationService)
         {
             _reservationService = reservationService;
+        }
+
+        private ReservationViewModel MapToViewModel(AlpakaCafe.DAL.Models.Reservation reservation)
+        {
+            return new ReservationViewModel
+            {
+                ReservationId = reservation.ReservationId,
+                NumberOfPeople = reservation.NumberOfPeople,
+                Status = reservation.Status,
+                StartDate = reservation.TimeSlot?.StartDate,
+                EndDate = reservation.TimeSlot?.EndDate
+            };
         }
 
         // ID trenutno prijavljenog korisnika
@@ -38,7 +51,9 @@ namespace AlpakaCafe.MVC.Controllers
             var reservations =
                 await _reservationService.GetUserReservationsAsync(userId);
 
-            return View(reservations);
+            var model = reservations.Select(MapToViewModel).ToList();
+
+            return View(model);
         }
 
         // Detalji rezervacije
@@ -52,7 +67,7 @@ namespace AlpakaCafe.MVC.Controllers
             if (reservation == null || reservation.UserId != userId)
                 return NotFound();
 
-            return View(reservation);
+            return View(MapToViewModel(reservation));
         }
 
         // Otkazivanje rezervacije

@@ -1,5 +1,4 @@
 ﻿using AlpakaCafe.BLL.Interfaces;
-using AlpakaCafe.DAL.Models;
 using AlpakaCafe.MVC.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

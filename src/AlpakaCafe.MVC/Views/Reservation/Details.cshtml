@@ -1,4 +1,4 @@
-﻿@model AlpakaCafe.DAL.Models.Reservation
+﻿@model AlpakaCafe.MVC.ViewModels.ReservationViewModel
 
 <div class="reservation-details-page">
     <div class="reservation-details-container">
@@ -21,15 +21,15 @@
                 <div class="appointment-highlight">
                     <div class="appointment-date">
                         <span>DATUM TERMINA</span>
-                        <strong>@Model.TimeSlot.StartDate.ToString("dd.MM.yyyy.")</strong>
+                        <strong>Model.StartDate?.ToString("dd.MM.yyyy.")</strong>
                     </div>
 
                     <div class="appointment-time">
                         <span>VREME TERMINA</span>
                         <strong>
-                            @Model.TimeSlot.StartDate.ToString("HH:mm")
+                            @Model.StartDate?.ToString("HH:mm")
                             –
-                            @Model.TimeSlot.EndDate.ToString("HH:mm")
+                            @Model.EndDate?.ToString("HH:mm")
                         </strong>
                     </div>
                 </div>
