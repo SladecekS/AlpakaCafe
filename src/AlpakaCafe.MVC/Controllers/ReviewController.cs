@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using AlpakaCafe.MVC.ViewModels;
 
 namespace AlpakaCafe.MVC.Controllers
 {
@@ -13,6 +14,19 @@ namespace AlpakaCafe.MVC.Controllers
         public ReviewController(IReviewService reviewService)
         {
             _reviewService = reviewService;
+        }
+
+        private ReviewViewModel MapToViewModel(AlpakaCafe.DAL.Models.Review review)
+        {
+            return new ReviewViewModel
+            {
+                ReviewId = review.ReviewId,
+                ReservationId = review.ReservationId,
+                Rating = review.Rating,
+                Comment = review.Comment,
+                Created = review.Created,
+                UserEmail = review.User?.Email ?? ""
+            };
         }
 
         // ID trenutno prijavljenog korisnika
@@ -36,7 +50,12 @@ namespace AlpakaCafe.MVC.Controllers
         public async Task<IActionResult> Index()
         {
             var reviews = await _reviewService.GetAllReviewsAsync();
-            return View(reviews);
+
+            var model = reviews
+                .Select(r => MapToViewModel(r))
+                .ToList();
+
+            return View(model);
         }
 
         // Detalji recenzije
@@ -50,35 +69,40 @@ namespace AlpakaCafe.MVC.Controllers
                 return NotFound();
             }
 
-            return View(review);
+            return View(MapToViewModel(review));
         }
 
         // GET: Kreiranje recenzije
         [HttpGet]
         public IActionResult Create(int reservationId)
         {
-            ViewBag.ReservationId = reservationId;
+            var model = new CreateReviewViewModel
+            {
+                ReservationId = reservationId
+            };
 
-            return View();
+            return View(model);
         }
 
         // POST: Kreiranje recenzije
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            int reservationId,
-            int rating,
-            string comment)
+        public async Task<IActionResult> Create(CreateReviewViewModel model)
         {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
             int userId = GetCurrentUserId();
 
             try
             {
                 await _reviewService.AddReviewAsync(
                     userId,
-                    reservationId,
-                    rating,
-                    comment);
+                    model.ReservationId,
+                    model.Rating,
+                    model.Comment);
 
                 TempData["Success"] =
                     "Recenzija je uspešno dodata.";
@@ -88,10 +112,7 @@ namespace AlpakaCafe.MVC.Controllers
             catch (Exception ex)
             {
                 TempData["Error"] = ex.Message;
-
-                ViewBag.ReservationId = reservationId;
-
-                return View();
+                return View(model);
             }
         }
 
@@ -107,7 +128,11 @@ namespace AlpakaCafe.MVC.Controllers
                 .Where(r => r.UserId == userId)
                 .ToList();
 
-            return View(myReviews);
+            var model = myReviews
+                .Select(r => MapToViewModel(r))
+                .ToList();
+
+            return View(model);
         }
 
         // Brisanje recenzije

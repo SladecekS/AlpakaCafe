@@ -1,4 +1,6 @@
-﻿@{
+﻿@model AlpakaCafe.MVC.ViewModels.CreateReviewViewModel
+
+@{
     ViewData["Title"] = "Dodaj recenziju";
 }
 
@@ -36,15 +38,12 @@
 
                     @Html.AntiForgeryToken()
 
-                    <input type="hidden"
-                           name="reservationId"
-                           value="@ViewBag.ReservationId" />
+                    <input type="hidden" asp-for="ReservationId" />
 
                     <div class="review-form-group">
                         <label for="rating">Kako biste ocenili svoju posetu?</label>
 
-                        <select id="rating"
-                                name="rating"
+                        <select asp-for="Rating"
                                 class="review-select"
                                 required>
                             <option value="">Izaberite ocenu</option>
@@ -63,8 +62,7 @@
                     <div class="review-form-group">
                         <label for="comment">Vaš komentar</label>
 
-                        <textarea id="comment"
-                                  name="comment"
+                        <textarea asp-for="Comment"
                                   class="review-textarea"
                                   rows="6"
                                   placeholder="Podelite svoje iskustvo, utiske i omiljene trenutke..."
