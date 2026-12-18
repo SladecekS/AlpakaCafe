@@ -1,5 +1,5 @@
 ﻿using AlpakaCafe.BLL.Interfaces;
-using AlpakaCafe.DAL.Models;
+using AlpakaCafe.MVC.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -18,6 +18,18 @@ namespace AlpakaCafe.MVC.Controllers
             _webHostEnvironment = webHostEnvironment;
         }
 
+        private AlpacaViewModel MapToViewModel(AlpakaCafe.DAL.Models.Alpaca alpaca)
+        {
+            return new AlpacaViewModel
+            {
+                AlpacaId = alpaca.AlpacaId,
+                Name = alpaca.Name,
+                Description = alpaca.Description,
+                BirthDate = alpaca.BirthDate,
+                ImageUrl = alpaca.ImageUrl
+            };
+        }
+
         // 1. Prikaz aktivnih alpaka
 
         public async Task<IActionResult> Index()
@@ -25,7 +37,7 @@ namespace AlpakaCafe.MVC.Controllers
             var alpacas =
                 await _alpacaService.GetActiveAlpacasAsync();
 
-            return View(alpacas);
+            return View(alpacas.Select(MapToViewModel).ToList());
         }
 
         // 2. Detalji alpake
@@ -38,7 +50,7 @@ namespace AlpakaCafe.MVC.Controllers
             if (alpaca == null || !alpaca.IsActive)
                 return NotFound();
 
-            return View(alpaca);
+            return View(MapToViewModel(alpaca));
         }
 
         // 3. Dodavanje alpake - GET
@@ -53,34 +65,36 @@ namespace AlpakaCafe.MVC.Controllers
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(
-            Alpaca alpaca,
-            IFormFile? imageFile)
+        public async Task<IActionResult> Create(AlpacaViewModel model)
         {
-            if (imageFile != null)
+            var imageFile = model.ImageFile;
+
+            if (imageFile != null && !IsValidImage(imageFile))
             {
-                if (!IsValidImage(imageFile))
-                {
-                    ModelState.AddModelError(
-                        "ImageUrl",
-                        "Dozvoljene su JPG, JPEG, PNG i WEBP slike do 5 MB.");
-                }
+                ModelState.AddModelError(
+                    "ImageFile",
+                    "Dozvoljene su JPG, JPEG, PNG i WEBP slike do 5 MB.");
             }
 
             if (!ModelState.IsValid)
-                return View(alpaca);
+                return View(model);
+
+            var alpaca = new AlpakaCafe.DAL.Models.Alpaca
+            {
+                Name = model.Name,
+                Description = model.Description,
+                BirthDate = model.BirthDate,
+                IsActive = true
+            };
 
             if (imageFile != null)
             {
                 alpaca.ImageUrl = await SaveImageAsync(imageFile);
             }
 
-            alpaca.IsActive = true;
-
             await _alpacaService.AddAlpacaAsync(alpaca);
 
-            TempData["SuccessMessage"] =
-                "Alpaka je uspešno dodata.";
+            TempData["SuccessMessage"] = "Alpaka je uspešno dodata.";
 
             return RedirectToAction(nameof(Index));
         }
@@ -96,19 +110,16 @@ namespace AlpakaCafe.MVC.Controllers
             if (alpaca == null)
                 return NotFound();
 
-            return View(alpaca);
+            return View(MapToViewModel(alpaca));
         }
 
         // 6. Izmena alpake - POST
         [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-            int id,
-            Alpaca alpaca,
-            IFormFile? imageFile)
+        public async Task<IActionResult> Edit(int id, AlpacaViewModel model)
         {
-            if (id != alpaca.AlpacaId)
+            if (id != model.AlpacaId)
                 return BadRequest();
 
             var existingAlpaca =
@@ -116,6 +127,18 @@ namespace AlpakaCafe.MVC.Controllers
 
             if (existingAlpaca == null)
                 return NotFound();
+
+            var alpaca = new AlpakaCafe.DAL.Models.Alpaca
+            {
+                AlpacaId = model.AlpacaId,
+                Name = model.Name,
+                Description = model.Description,
+                BirthDate = model.BirthDate,
+                IsActive = true,
+                ImageUrl = existingAlpaca.ImageUrl
+            };
+
+            var imageFile = model.ImageFile;
 
             if (imageFile != null)
             {
@@ -128,7 +151,10 @@ namespace AlpakaCafe.MVC.Controllers
             }
 
             if (!ModelState.IsValid)
-                return View(alpaca);
+            {
+                model.ImageUrl = existingAlpaca.ImageUrl;
+                return View(model);
+            }
 
             if (imageFile != null)
             {
