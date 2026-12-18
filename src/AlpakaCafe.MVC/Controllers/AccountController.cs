@@ -1,10 +1,10 @@
 ﻿using AlpakaCafe.BLL.Interfaces;
 using AlpakaCafe.MVC.ViewModels;
-using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace AlpakaCafe.MVC.Controllers
 {
@@ -51,7 +51,7 @@ namespace AlpakaCafe.MVC.Controllers
                 return View(model);
             }
 
-            var user = new User
+            var user = new AlpakaCafe.DAL.Models.User
             {
                 Name = model.Name,
                 LastName = model.LastName,
